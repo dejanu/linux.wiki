@@ -22,4 +22,8 @@ curl -X POST -d @filename http://hostname/resource
 For logging into a site (auth):
 
 curl -d "username=admin&password=admin&submit=Login" --dump-header headers http://localhost/Login
-curl -L -b headers http://localhost/
+curl -L -b headers http://localhost/   
+
+
+Save the content to a file    
+curl -o website https://domain.com
