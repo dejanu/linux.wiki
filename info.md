@@ -48,3 +48,19 @@ Volume of traffic has spiked. Bassicaly if the network experiences congestion th
 Confidentiality (only intended and authorized recipients)  
 Integrity (info has not been altered in transmission) 
 Availability (reliable access) 
+
+
+***
+
+IPatterns:  
+
+0000 0000 = 0
+1000 0000 = 128
+1100 0000 = 192   
+          = 224   
+          = 240
+          = 248   
+          = 252  
+          = 254  
+1111 1111 = 255
+
