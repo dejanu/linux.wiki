@@ -15,6 +15,25 @@
 
 
 ## Cisco IOS interfaces:  
-1. SVI (Switch Virtual Interface)  
+1. SVI (Switch Virtual Interface) - For a Switch to Have an IP a SVI must be configured:  
+`SwitchA(config)# interface vlan 1`  
+`SwitchA(config-if)# ip address 192.168.1.1 255.255.255.0`   
+`SwitchA(config-if)# no shutdown`
+
+
+
 2. VTY (Virtual Terminal)  
-3. Console Interface 
+3. Console Interface   
+
+
+### Configure Login Password:
+**For User Exec Mode**:  
+`(config-line)# password cisco`  
+`(config-line)# login`  
+
+**For Privileged Exec Mode**:  
+`(config)# enable secret cisco` (Encrypted)  
+`(config)# enable password cisco`  
+
+### Configure Banner:  
+`(config)# banner motd # message of the day #`
