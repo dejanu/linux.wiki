@@ -16,9 +16,13 @@
 
 ## Cisco IOS interfaces:  
 1. SVI (Switch Virtual Interface) - For a Switch to Have an IP a SVI must be configured:  
-`SwitchA(config)# interface vlan 1`  
+`SwitchA(config)# interface vlan 1 | fastEthernet 0/1 `  
 `SwitchA(config-if)# ip address 192.168.1.1 255.255.255.0`   
-`SwitchA(config-if)# no shutdown`
+`SwitchA(config-if)# no shutdown`   
+List interfaces: `(config)# do show ip interface brief`  
+Select interface: `(config)# interface fastEthernet 0/0` selected interface    
+Add description to interface: `(config)# description banner` 
+
 
 
 
