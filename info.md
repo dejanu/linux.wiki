@@ -16,7 +16,7 @@ email subject: CCNA 1 18/04/2018-1017
 
 2.  Router:   
  * nr mic de interfete (2,4) [are interfete de tip LAN si WAN de la ISP]: 
- * interconnecteaza retele    
+ * interconnecteaza retele trebuie sa aiba ip uri din retele diferite pe interfete    
 
 3. AP:
  * realizeaza interconectarea wireless
