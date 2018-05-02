@@ -28,3 +28,21 @@ Device: WAP, Switch, modem DigitalSubscriberLine (signal conversion)
    
 
 
+# TCP/IP:    
+### Application   
+### Transport  
+### Internet   
+### Network Access   
+
+Data encapsulation 2 steps :  
+1) Application generates useful data (mail,files,webpage)  
+2) The other layers (Transport, Internet, Network Access) add **control** information, which is needed only when transmitting data.  
+
+***
+PDU (Protocol Data Unit) == Segment, Packet, Frame  
+
+l4 [mail data 1/5] = payload   
+l3: [transport header][mail data 1/5] = segment   
+l2: [network header][transport header][mail data 1/5] = packet  
+l1: [data link header][transport header][mail data 1/5][data link trailer] = frame 
+
