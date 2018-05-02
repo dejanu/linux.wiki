@@ -52,15 +52,50 @@ Availability (reliable access)
 
 ***
 
-IPatterns:  
+IPpatterns:  
 
-0000 0000 = 0
-1000 0000 = 128
-1100 0000 = 192   
-          = 224   
-          = 240
-          = 248   
-          = 252  
-          = 254  
-1111 1111 = 255
+0000 0000 = 0   
+1111 1111 = 255   
 
+IP addr type:  
+1) Network address: network/id name = can not be set
+* Se copiaza bitii de retea  
+* Se inlocuiesc cu zerouri bitii de host  
+192.168.1.10 / 24     
+N.N.N.H.  
+
+NetworkAddress = 192.168.1.0/24
+BroadcastAddress = 192.168.255/24  
+ 
+11000000.10101000.00000001.00000000  
+11111111.11111111.11111111.00000000 = 8 host bits 
+
+
+e.g: 62.129.51.16/22   nr biti retea=22 nr biti host =32-22=10
+
+NA: 62.192.x.0   x=48
+BA: 62.192.x.255  x=51
+
+                   .0011 00_11.0000 1000  
+1111 1111.1111 1111.1111 11_00.0000 0000  
+                   .0011 0000.
+
+
+NR total IP :  2^H - 2    
+
+
+***
+ip: 34.188.93.5/15   
+
+nr biti retea = 15  
+nr biti host  = 19
+
+NA:34.x.0.0 /24
+BA:35.x.255.255 /24
+
+188 = 1011 1100   
+      1011 110x  
+NA: 1011 1100 = 188
+BA: 1011 1101 = 189
+    
+Tota Ip-uri: 2^17
