@@ -1,5 +1,5 @@
 ### Application(7):   
-HTTPS,FTP,DHCP,SMTP,DNS  
+HTTPS,FTP,DHCP,SMTP,DNS,SMTP,IMAP,POP  
 ### Presentation(6):   
 Formats / standardization of the data and hands it to layer 5.
 Encrypting and decryption of the data.   
@@ -25,7 +25,10 @@ MAC, Ethernet, ARP,HDLC
 Device: WAP, Switch, modem DigitalSubscriberLine (signal conversion)   
 ### Physical(1)
 
-   
+   Physical addresses are encapsulated at the data link layer. Logical addresses, also known as IP addresses, are encapsulated at the network layer. Port addresses are encapsulated at the transport layer. No addresses are encapsulated at the physical layer.
+
+***
+
 
 
 # TCP/IP:    
