@@ -88,7 +88,7 @@ NR total IP :  2^H - 2
 ip: 34.188.93.5/15   
 
 nr biti retea = 15  
-nr biti host  = 19
+nr biti host  = 17
 
 NA:34.x.0.0 /24
 BA:35.x.255.255 /24
