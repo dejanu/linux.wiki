@@ -1,4 +1,4 @@
-GET:
+**GET:**
 
 with JSON:
 
@@ -8,7 +8,7 @@ with XML:
 
 curl -H "Accept: application/xml" -H "Content-Type: application/xml" -X GET http://hostname/resource   
 
-POST:
+**POST:**
 
 For posting data:
 
@@ -25,5 +25,18 @@ curl -d "username=admin&password=admin&submit=Login" --dump-header headers http:
 curl -L -b headers http://localhost/   
 
 
-Save the content to a file    
-curl -o website https://domain.com
+**Save the content to a file ** 
+curl -o website https://domain.com   
+
+
+***
+ssh into VM:   
+1. add etho0 into /etc/network/interfaces file:  
+`auto eth0`  
+`allow-hotplug eth0`   
+`iface eth0 inet dhcp`   
+
+2. in the /etc/init.d/ dir you have all the scripts used when the system boots:   
+`/etc/init/d/networking {start|stop|reload|restart}`     
+
+3. The DNS settings are in /etc/resolv.conf
