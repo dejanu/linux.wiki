@@ -14,6 +14,8 @@
 `(config)# interface vlan 1` (go to INTERFACE CONFIG MODE)  
 
 
+
+
 ## Cisco IOS interfaces:  
 1. SVI (Switch Virtual Interface) - For a Switch to Have an IP a SVI must be configured:  
 `SwitchA(config)# interface vlan 1 | fastEthernet 0/1 `  
@@ -21,8 +23,8 @@
 `SwitchA(config-if)# no shutdown`   
 List interfaces and verify interface status: `(config)# do show ip interface brief`  
 Select interface: `(config)# interface fastEthernet 0/0` selected interface    
-Add description to interface: `(config)# description banner` 
-
+Add description to interface: `(config)# description banner`   
+Change the hostname:`(config)#:hostname your_name`
 
 
 
@@ -65,8 +67,13 @@ Alta intefata pe care o putem configura e VLAN1 , si e sg interfata pe switch pe
 `ip address IP MASK`   
 `description admin telnet`  
 `no shutdown`  
-verification `#do show ip interface brief`     
-Config TELNET:   
+verification `#do show ip interface brief`   
 
+    
+Config TELNET:   
+`(config)#line vty 0 15`#configure all 16 vtys   
+`(config-line)#password cisco`  
+`(config-line)#login` 
+`(config)#do show users`  
 
 
