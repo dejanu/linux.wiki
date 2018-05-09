@@ -22,7 +22,14 @@ ROUTING (choosing the output interface for an router or for more multiple router
 Routing protocols:   
 ### Data Link(2):  
 MAC, Ethernet, ARP,HDLC  
-Device: WAP, Switch, modem DigitalSubscriberLine (signal conversion)   
+Device: WAP, Switch, modem DigitalSubscriberLine (signal conversion)     
+Sub-layers: 
+-LLC(Logica Link Control) aka drivers SW side  
+-MAC(Media Access Control) aka HW side   
+CAM table in which we have (MAC-PORT):    
+Source  MAC in the Learning process, and uses Destination MAC for Forwarding and Flooding   
+
+
 ### Physical(1)
 
    Physical addresses are encapsulated at the data link layer. Logical addresses, also known as IP addresses, are encapsulated at the network layer. Port addresses are encapsulated at the transport layer. No addresses are encapsulated at the physical layer.
@@ -47,5 +54,16 @@ PDU (Protocol Data Unit) == Segment, Packet, Frame
 l4 [mail data 1/5] = payload   
 l3: [transport header][mail data 1/5] = segment   
 l2: [network header][transport header][mail data 1/5] = packet  
-l1: [data link header][transport header][mail data 1/5][data link trailer] = frame 
+l1: [data link header][transport header][mail data 1/5][data link trailer] = frame    
+
+EXPAND [data link header]:   
+[Frame Start][Destination MAC][Source MAC][Type][Control]     
+LLC-[Type] = indicated the layer 3 protocol
+LLC-[Control] = QOS (frame prioritization based on MAC)   
+
+EXPAND [data link trailer]:   
+[Error Detection][Frame Stop]  
+[Error Detection] = CRC   
+[Frame Stop] 
+
 
