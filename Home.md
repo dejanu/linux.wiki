@@ -30,7 +30,7 @@ curl -o website https://domain.com
 
 
 ***
-ssh into VM:   
+**ssh into VM:**   
 1. add etho0 into /etc/network/interfaces file:  
 `auto eth0`  
 `allow-hotplug eth0`   
@@ -39,4 +39,7 @@ ssh into VM:
 2. in the /etc/init.d/ dir you have all the scripts used when the system boots:   
 `/etc/init/d/networking {start|stop|reload|restart}`     
 
-3. The DNS settings are in /etc/resolv.conf
+3. The DNS settings are in /etc/resolv.conf   
+
+4.  OpenSSH server reads a configuration file when it is started. Usually this file is /etc/ssh/sshd_config:   
+`PermitRootLogin yes`
