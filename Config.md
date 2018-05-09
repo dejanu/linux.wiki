@@ -40,4 +40,33 @@ Add description to interface: `(config)# description banner`
 `(config)# enable password cisco`  
 
 ### Configure Banner:  
-`(config)# banner motd # message of the day #`
+`(config)# banner motd # message of the day #`   
+
+
+###Take it from scratch(delete vlan configurations):
+
+`#erase startup-config`   
+`#delete vlan.dat`   
+`#reaload`     
+
+***
+
+TELNET:   
+
+1)PC IP allocation:   
+
+2)Switch IP allocation:   
+`(config)#interface faceEthernet0/5`   
+
+
+Pe interfetele the Switch fast0/1-24 nu se pot aloca ip uri, interfetele FE au doar addresse MAC  
+Alta intefata pe care o putem configura e VLAN1 , si e sg interfata pe switch pe care putem seta IP, interfata vlan1 e interconnectata logic la toate interfetele fizice:   
+`(config)#interface vlan1`  
+`ip address IP MASK`   
+`description admin telnet`  
+`no shutdown`  
+verification `#do show ip interface brief`     
+Config TELNET:   
+
+
+
