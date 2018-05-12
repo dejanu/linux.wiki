@@ -20,10 +20,11 @@ Device: Router
 IPV4, IPV6 
 ROUTING (choosing the output interface for an router or for more multiple routers choosing the optimal path from source to destination) -  port forwarding ?  
 Routing protocols:   
-### Data Link(2):  
+### Data Link(2) How to format the frame for use with different media:    
 MAC, Ethernet, ARP,HDLC  
 Device: WAP, Switch, modem DigitalSubscriberLine (signal conversion)     
-Sub-layers: 
+Sub-layers:    
+
 -LLC(Logica Link Control) aka drivers SW side  
 -MAC(Media Access Control) aka HW side   
 CAM table in which we have (MAC-PORT):    
