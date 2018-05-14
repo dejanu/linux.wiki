@@ -55,7 +55,7 @@ PDU (Protocol Data Unit) == Segment, Packet, Frame
 l4 [mail data 1/5] = payload   
 l3: [transport header][mail data 1/5] = segment   
 l2: [network header][transport header][mail data 1/5] = packet  
-l1: [data link header][transport header][mail data 1/5][data link trailer] = frame    
+l1: [data link header][network header][transport header][mail data 1/5][data link trailer] = frame    
 
 EXPAND [data link header]:   
 [Frame Start][Destination MAC][Source MAC][Type][Control]     
