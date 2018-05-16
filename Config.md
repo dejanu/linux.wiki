@@ -74,7 +74,8 @@ Config TELNET:
 `(config)#line vty 0 15`#configure all 16 vtys   
 `(config-line)#password cisco`  
 `(config-line)#login` 
-`(config)#do show users`  
+`(config)#do show users`   
+
 
 
                 
@@ -89,7 +90,15 @@ Config TELNET:
 
 `(config)#interface g0/0`     
 `do show ip interface`   #list interfaces   
-`description VLAN1`     
+
+`ip address ip 255.255.255.0`  
+
+`description VLAN1`  
+`no shutdown`  
+`do show ip interface 
+  
+`exit`  
+`(config)#interface g0/1` 
 
 
 
