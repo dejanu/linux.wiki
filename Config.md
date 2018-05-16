@@ -79,5 +79,22 @@ Config TELNET:
 
                 
 
-`#show interface fa0/0`  #show mac
+`#show interface fa0/0`  #show mac   
+
+
+2)Router IP allocation:    
+ 
+
+`enable + configure terminal`   
+
+`(config)#interface g0/0`     
+`do show ip interface`   #list interfaces   
+`description VLAN1`     
+
+
+
+
+
+
+
 
