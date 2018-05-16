@@ -77,3 +77,7 @@ Config TELNET:
 `(config)#do show users`  
 
 
+                
+
+`#show interface fa0/0`  #show mac
+
