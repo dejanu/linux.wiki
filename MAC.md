@@ -1,4 +1,4 @@
-BIA - OUI EID   
+MAC address aka BIA = OUI  + EID   
 OUI = Oraganizational Unique Identifier from IANA   
 EID = Equipment Identifier   
 
@@ -10,7 +10,8 @@ Types:
 2) MULTICAST:  OUI reserved
 3) BROADCAST: MAC broadcast   
 
-
-CAM (Content Addresable Memory) table is populated based on ARP:    
+**DataLink Sublayers**   
+LLC responsible for adding control information to IP packet to help deliver the packet to the right destination  
+MAC responsible for Data encapsulation and Media access control   
  
 
