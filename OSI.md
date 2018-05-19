@@ -21,7 +21,7 @@ IPV4, IPV6
 ROUTING (choosing the output interface for an router or for more multiple routers choosing the optimal path from source to destination) -  port forwarding ?  
 Routing protocols:   
 ### Data Link(2) How to format the frame for use with different media:    
-MAC, Ethernet, ARP,HDLC  
+MAC, Ethernet 802.2, ARP,HDLC  
 Device: WAP, Switch, modem DigitalSubscriberLine (signal conversion)     
 Sub-layers:    
 
@@ -33,7 +33,7 @@ Source  MAC in the Learning process, and uses Destination MAC for Forwarding and
 
 ### Physical(1)
 
-   Physical addresses are encapsulated at the data link layer. Logical addresses, also known as IP addresses, are encapsulated at the network layer. Port addresses are encapsulated at the transport layer. No addresses are encapsulated at the physical layer.
+   Physical addresses are encapsulated at the data link layer. Logical addresses, also known as IP addresses, are encapsulated at the network layer. Port addresses are encapsulated at the transport layer. No addresses are encapsulated at the physical layer. E.g of protocol Ethernet 802.3
 
 ***
 
