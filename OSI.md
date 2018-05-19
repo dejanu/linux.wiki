@@ -25,7 +25,7 @@ MAC, Ethernet 802.2, ARP,HDLC
 Device: WAP, Switch, modem DigitalSubscriberLine (signal conversion)     
 Sub-layers:    
 
--LLC(Logica Link Control) aka drivers SW side  
+-LLC(Logica Link Control) aka SW side like NIC drivers    
 -MAC(Media Access Control) aka HW side   
 CAM table in which we have (MAC-PORT):    
 Source  MAC in the Learning process, and uses Destination MAC for Forwarding and Flooding   
