@@ -12,7 +12,7 @@ Types:
 
 **DataLink Sublayers**   
 LLC responsible for adding control information to IP packet to help deliver the packet to the right destination  
-MAC responsible for Data encapsulation and Media access control   
+MAC responsible for Data encapsulation and Media access control (adds a header and trailer to form an OSI Layer 2 PDU)   
 
 
 ***
