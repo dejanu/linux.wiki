@@ -28,8 +28,8 @@ If Destination IP is on the same network => Device will search the arp table for
 1. Search the arp cache `arp -a`:  
 1.1 If Destination MAC is not there => send an ARP request ( Destination MAC (FF-FF broadcast) | Source MAC | Target IP | Target MAC) and the target machine will send and ARP reply as a unicast (Destination MAC|Source MAC| Source IP | Destination IP)  
 
-# ARP spoofing (poisoning) -  attacker replies to ARP requests , giving his own MAC address, so the victim will have his arp cache with the wrong MAC address . ARP does not provide a method to authenticate  ARP replys.  
-A mitigation technique is DYnamica ARP Inspection (DIA).
+# ARP spoofing (poisoning)  
+Attacker replies to ARP requests , giving his own MAC address, so the victim will have his arp cache with the wrong MAC address . ARP does not provide a method to authenticate  ARP replys. A mitigation technique is DYnamica ARP Inspection (DIA).
 
 
 
