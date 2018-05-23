@@ -80,8 +80,8 @@ EXPAND [network header]:
 [Identification] =  Packet ID  
 [IP Flags] = 0 or 1  x - unused , D - Don't fragment (0 can fragment 1 cannot) , M - More fragments ( 0 last fragment, 1 more fragments)   
 [Fragment Offset] = Fragment ID from a certain packet ( x8)   
-[Time To Leave] = counting the no of hops(layer 3 equipment aka router) from source to destination (init values  63,128,255)  
-
-
- 
-
+[Time To Leave] = counting the no of hops(layer 3 equipment aka router) from source to destination (init values  63,128,255)    
+[Protocol] =  type of layer 4 protocol   
+[Header Checksum] =  data integrity  
+[Source IP] = packet filtering (Access Control List)  
+[Destination Ip] = routing criteria   
