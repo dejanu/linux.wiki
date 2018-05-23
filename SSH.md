@@ -1,0 +1,23 @@
+(config)# hostname ceva  
+(config)# ip domain-name  altceva.com
+//FQDN =Fully Qualified Domain Name (hostnam + domain name) after the two config above   ceva.altceva.com   
+(config)# crypto key generate rsa 2048     
+response: %SSH-5-enabled: SSH 1.99   
+(config)# ip ssh version 2    
+//create local database with user and pwd   
+(config)# username popescu secret cisco //with md5  
+(config)# line vty 0 15     
+(config-line)#login logout    
+//the default transport protocol is all      
+(config-line)#transport input ssh  
+(config-line)#transport output ssh
+
+ 
+
+***
+
+Keys = public and private   
+
+
+
+
