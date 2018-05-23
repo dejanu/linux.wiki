@@ -57,6 +57,8 @@ l3: [transport header][mail data 1/5] = segment
 l2: [network header][transport header][mail data 1/5] = packet  
 l1: [data link header][network header][transport header][mail data 1/5][data link trailer] = frame    
 
+***
+
 EXPAND [data link header]:   
 [Frame Start][Destination MAC][Source MAC][Type][Control]     
 LLC-[Type] = indicated the layer 3 protocol
@@ -67,4 +69,19 @@ EXPAND [data link trailer]:
 [Error Detection] = CRC   
 [Frame Stop] 
 
+
+***   
+
+EXPAND [network header]:   
+[Version]    
+[IHL header]  
+[Type Of Service] = allocate and prioritize service classes (QoS)   
+[Total Length] = Packet length  
+[Identification] =  Packet ID  
+[IP Flags] = 0 or 1  x - unused , D - Don't fragment (0 can fragment 1 cannot) , M - More fragments ( 0 last fragment, 1 more fragments)   
+[Fragment Offset] = Fragment ID from a certain packet ( x8)   
+[Time To Leave] = counting the no of hops(layer 3 equipment aka router) from source to destination (init values  63,128,255)  
+
+
+ 
 
