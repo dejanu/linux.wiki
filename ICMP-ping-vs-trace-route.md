@@ -1,0 +1,17 @@
+### Internet Control Message  
+
+1. ICMP type 8 Request - used for Ping    
+2. ICMP type 0 Reply - used for Ping reply  
+3. ICMP type 11 TTL expired in transit  
+
+Ping: ICMP8 + ICMP0  (TTL and round trip time)    
+Traceroute: ICMP8 + ICMP0 + ICMP type 11  (discover hops)    
+
+Tracert:   
+Step 1 Send ICMP8 with TTL=1   
+Step2 First router drops the packet and responds with ICMP11 (with his IP as source IP)    
+Step 3 Send ICMP8 with TTL=2  
+
+
+
+
