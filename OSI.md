@@ -17,8 +17,11 @@ SEGMENTATION is done here !
 Device: Router  
  
 ### Network(3):  
-IPV4, IPV6 
-ROUTING (choosing the output interface for an router or for more multiple routers choosing the optimal path from source to destination) -  port forwarding ?  
+IPV4, IPV6   
+
+Addressing end devices (end devices must be configured with unique IP)  
+ROUTING (choosing the output interface for an router or for more multiple routers choosing the optimal path from source to destination) -  port forwarding, no of hops ?   
+Encapsulation / De-encpasulation  
 Routing protocols:   
 ### Data Link(2) How to format the frame for use with different media:    
 MAC, Ethernet 802.2, ARP,HDLC  
@@ -73,8 +76,8 @@ EXPAND [data link trailer]:
 ***   
 
 EXPAND [network header]:   
-[Version]    
-[IHL header]  
+[Version] = 4 bytes for IP Version    
+[IHL header] = Internet header Length   
 [Type Of Service] = allocate and prioritize service classes (QoS)   
 [Total Length] = Packet length  
 [Identification] =  Packet ID  
