@@ -77,10 +77,10 @@ EXPAND [data link trailer]:
 
 EXPAND [network header]:   
 [Version] = 4 bytes for IP Version    
-[IHL header] = Internet header Length   
+[IHL header] = Internet header Length (min size of the Header) 20 bytes   
 [Type Of Service] = allocate and prioritize service classes (QoS)   
 [Total Length] = Packet length  
-[Identification] =  Packet ID  
+[Identification] =  Packet ID used for fragmention  
 [IP Flags] = 0 or 1  x - unused , D - Don't fragment (0 can fragment 1 cannot) , M - More fragments ( 0 last fragment, 1 more fragments)   
 [Fragment Offset] = Fragment ID from a certain packet ( x8)   
 [Time To Leave] = counting the no of hops(layer 3 equipment aka router) from source to destination (init values  63,128,255)    
