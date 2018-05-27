@@ -17,11 +17,11 @@ SEGMENTATION is done here !
 Device: Router  
  
 ### Network(3):  
-IPV4, IPV6   
+IPV4, IPV6 (Connection-less, Best-effort aka unreliable doesn't recover , Media Independent)   
 
-Addressing end devices (end devices must be configured with unique IP)  
-ROUTING (choosing the output interface for an router or for more multiple routers choosing the optimal path from source to destination) -  port forwarding, no of hops ?   
-Encapsulation / De-encpasulation  
+- Addressing end devices (end devices must be configured with unique IP)  
+- ROUTING (choosing the output interface for an router or for more multiple routers choosing the optimal path from source to destination) -  port forwarding, no of hops ?   
+- Encapsulation / De-encpasulation  
 Routing protocols:   
 ### Data Link(2) How to format the frame for use with different media:    
 MAC, Ethernet 802.2, ARP,HDLC  
@@ -78,13 +78,13 @@ EXPAND [data link trailer]:
 EXPAND [network header]:   
 [Version] = 4 bytes for IP Version    
 [IHL header] = Internet header Length (min size of the Header) 20 bytes   
-[Type Of Service] = allocate and prioritize service classes (QoS)   
+[Type Of Service] = Differentiated Services Field allocate and prioritize service classes (QoS)   
 [Total Length] = Packet length  
-[Identification] =  Packet ID used for fragmention  
+[Identification] =  Packet ID used for fragmentation  
 [IP Flags] = 0 or 1  x - unused , D - Don't fragment (0 can fragment 1 cannot) , M - More fragments ( 0 last fragment, 1 more fragments)   
 [Fragment Offset] = Fragment ID from a certain packet ( x8)   
-[Time To Leave] = counting the no of hops(layer 3 equipment aka router) from source to destination (init values  63,128,255)    
+[Time To Leave] = counting the no of hops (layer 3 equipment aka router) from source to destination (init values  63,128,255) when TTL==0 => the packet is discarded and ICMP time exceeded is sent to source IP       
 [Protocol] =  type of layer 4 protocol   
-[Header Checksum] =  data integrity  
+[Header Checksum] =  data integrity in IP header  
 [Source IP] = packet filtering (Access Control List)  
 [Destination Ip] = routing criteria   
