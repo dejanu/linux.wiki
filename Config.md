@@ -33,7 +33,7 @@ Add message of the day: `(config)#banner motd # legal info #`
 
 
 2. VTY (Virtual Terminal) for secure Telnet/SSH:  
-`line vty 0`  
+`line vty 0 15`  
 `password cisco`  
 `login`  
     
