@@ -17,18 +17,27 @@
 
 
 ## Cisco IOS interfaces:  
+
 1. SVI (Switch Virtual Interface) - For a Switch to Have an IP a SVI must be configured:  
 `SwitchA(config)# interface vlan 1 | fastEthernet 0/1 `  
 `SwitchA(config-if)# ip address 192.168.1.1 255.255.255.0`   
-`SwitchA(config-if)# no shutdown`   
+`SwitchA(config-if)# no shutdown`     
+
 List interfaces and verify interface status: `(config)# do show ip interface brief`  
 Select interface: `(config)# interface fastEthernet 0/0` selected interface    
+  
 Add description to interface: `(config)# description banner`   
-Change the hostname:`(config)#:hostname your_name`
+Change the hostname:`(config)#:hostname your_name`    
+Add message of the day: `(config)#banner motd # legal info #`
 
 
 
-2. VTY (Virtual Terminal)  
+2. VTY (Virtual Terminal) for secure Telnet/SSH:  
+`line vty 0`  
+`password cisco`  
+`login`  
+    
+
 3. Console Interface   
 
 
