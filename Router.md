@@ -1,0 +1,51 @@
+### Router Hardware Configuration:  
+
+
+* RAM (Random Access Memory)    
+Volatile Memory name SDRAM (Synchronous Dynamic RAM) used for:  
+- IOS image and running configuration file  
+- Routing table used to determine the best path for forwarding packets  
+- ARP cache used to map IP to MAC addresses  
+- Packet buffer  
+
+* ROM (Read Only Memory)    
+Non Volatile with firmware and used for crucial operation instructions
+- Boot-up information  
+- Power on self test for HW components  
+- Limited IOS as backup  
+
+* NVRAM (Non-Volatile Random Access Memory)    
+Non Volatile memory used as permanent storage for **startup-config** file   
+
+* Flash    
+Non Volatile memory used as permanent storage for IOS files and log file, and backup configs    
+
+
+# When a router  is rebooted the IOS is copied from flash into RAM . 
+
+
+***  
+
+### LAN and WAN interfaces  
+
+
+1. Console  
+Out of Band access (aka via a dedicated channel) , maintenance purpose  
+
+2. SSH (Secure Shell)   
+Remote secure CLI connection trough virtual interface   
+Unlike console SSH requires active networking services on the device   
+Requires an inband network connection which means that an administrator must access the router through one of the WAN or LAN interfaces 
+
+3. Telnet   
+Remote insecure CLI connection trough virtual interface    
+Requires an inband network connection which means that an administrator must access the router through one of the WAN or LAN interfaces   
+
+
+!!The Cisco IOS does not allow two active interfaces on the same router to belong to the same network.
+
+
+
+
+
+ 
