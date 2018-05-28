@@ -49,9 +49,7 @@ Add message of the day: `(config)#banner motd # legal info #`
 **For Privileged Exec Mode**:  
 `(config)# enable secret cisco` (Encrypted)  
 `(config)# enable password cisco`  
-
-### Configure Banner:  
-`(config)# banner motd # message of the day #`   
+  
 
 
 ###Take it from scratch(delete vlan configurations):
@@ -78,12 +76,6 @@ Alta intefata pe care o putem configura e VLAN1 , si e sg interfata pe switch pe
 `no shutdown`  
 verification `#do show ip interface brief`   
 
-    
-Config TELNET:   
-`(config)#line vty 0 15`#configure all 16 vtys   
-`(config-line)#password cisco`  
-`(config-line)#login` 
-`(config)#do show users`   
 
 
 
@@ -108,6 +100,43 @@ Config TELNET:
   
 `exit`  
 `(config)#interface g0/1` 
+
+
+***  
+
+## Switch Config steps:  
+
+1. Configure device name:  
+`hostname name`  
+  
+2. Secure Exec mode:  
+`(config)# line console 0`  
+`(config-line)# password cisco`  
+`(config-line)# login`
+
+3. Secure Privileged Exec Mode:  
+`(config)# enable secret cisco` (Encrypted)  
+`(config)# enable password cisco`   
+
+4. Secure all pwd in the config file:  
+`service password-encryption`    
+
+5. Secure TELENET:  
+`(config)#line vty 0 15`#configure all 16 vtys   
+`(config-line)#password cisco`  
+`(config-line)#login` 
+`(config)#do show users`   
+
+6. Configure Banner:  
+`(config)# banner motd # message of the day #`    
+
+7. Configure SVI(Switch Virtual Interface) - For a Switch to Have an IP a SVI must be configured:  
+`SwitchA(config)# interface vlan 1 | fastEthernet 0/1 `  
+`SwitchA(config-if)# ip address 192.168.1.1 255.255.255.0`   
+`SwitchA(config-if)# no shutdown`       
+
+8. Save Configuration:  
+`copy running-config startup-config`
 
 
 
