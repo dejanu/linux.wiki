@@ -107,7 +107,7 @@ verification `#do show ip interface brief`
 ## Switch Config steps:  
 
 1. Configure device name:  
-`hostname name`  
+`(config#)hostname name`  
   
 2. Secure Exec mode:  
 `(config)# line console 0`  
