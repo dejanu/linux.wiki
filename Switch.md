@@ -33,11 +33,6 @@ Change the hostname:`(config)#:hostname your_name`
 Add message of the day: `(config)#banner motd # legal info #`
 
 
-
-2. VTY (Virtual Terminal) for secure Telnet/SSH:  
-`line vty 0 15`  
-`password cisco`  
-`login`  
     
 
 3. Console Interface   
@@ -62,26 +57,32 @@ Add message of the day: `(config)#banner motd # legal info #`
 
 ***
 
-### Configure TELNET:   
+### Configure TELNET for switch:   
 
 1)PC IP allocation (source ip)  
-   
-
 2)Switch IP allocation (destination ip):   
 `(config)#interface faceEthernet0/5`   
-
 3)Activate TELNET on switch
+   
 
+**2) IP config for VLAN1 interface **     
 
 Pe interfetele the Switch fast0/1-24 nu se pot aloca ip uri, interfetele FE au doar addresse MAC  
-Alta interfata pe care o putem configura e VLAN1 , si e sg interfata pe switch pe care putem seta IP, interfata vlan1 e interconnectata logic la toate interfetele fizice:   
+Alta interfata pe care o putem configura e VLAN1 , si e sg interfata pe switch pe care putem seta IP, interfata vlan1 e interconnectata logic la toate interfetele fizice:      
+
 `(config)# interface vlan1`  
-`(config-line)# ip address IP MASK`   
-`(config-line)# description admin telnet`  
-`(config-line)# no shutdown`  
+`(config-if)# ip address IP MASK`   
+`(config-if)# description admin telnet`  
+`(config-if)# no shutdown`  
 verification `#do show ip interface brief`   
 
 
+**3) Activate the TELNET up to 16 sessions **    
+
+Configure the VTY (Virtual Terminal) for secure Telnet/SSH from host to switch:  
+`(config)# line vty 0 15`  
+`(config-line)# password cisco`  
+`(config-line)# login`  
 
 
                 
