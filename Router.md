@@ -10,7 +10,7 @@ Volatile Memory name SDRAM (Synchronous Dynamic RAM) used for:
 
 * ROM (Read Only Memory)    
 Non Volatile with firmware and used for crucial operation instructions
-- Boot-up information  
+- Boot-up information aka bootstrap  
 - Power on self test for HW components  
 - Limited IOS as backup  
 
@@ -21,7 +21,8 @@ Non Volatile memory used as permanent storage for **startup-config** file
 Non Volatile memory used as permanent storage for IOS files and log file, and backup configs    
 
 
-# When a router  is rebooted the IOS is copied from flash into RAM . 
+**When a router or switch  is rebooted the IOS is copied from flash into RAM .    
+IOS image + startup config journey: Flash -> RAM -> Changes made to running-config -> save to startup config in NVRAM**
 
 
 ***  
@@ -42,7 +43,8 @@ Remote insecure CLI connection trough virtual interface
 Requires an inband network connection which means that an administrator must access the router through one of the WAN or LAN interfaces   
 
 
-!!The Cisco IOS does not allow two active interfaces on the same router to belong to the same network.
+!!The Cisco IOS does not allow two active interfaces on the same router to belong to the same network.  
+!!`#show version` display info about CISCO IOS
 
 
 
