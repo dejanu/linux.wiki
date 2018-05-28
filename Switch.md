@@ -62,20 +62,23 @@ Add message of the day: `(config)#banner motd # legal info #`
 
 ***
 
-TELNET:   
+### Configure TELNET:   
 
-1)PC IP allocation:   
+1)PC IP allocation (source ip)  
+   
 
-2)Switch IP allocation:   
+2)Switch IP allocation (destination ip):   
 `(config)#interface faceEthernet0/5`   
+
+3)Activate TELNET on switch
 
 
 Pe interfetele the Switch fast0/1-24 nu se pot aloca ip uri, interfetele FE au doar addresse MAC  
-Alta intefata pe care o putem configura e VLAN1 , si e sg interfata pe switch pe care putem seta IP, interfata vlan1 e interconnectata logic la toate interfetele fizice:   
-`(config)#interface vlan1`  
-`ip address IP MASK`   
-`description admin telnet`  
-`no shutdown`  
+Alta interfata pe care o putem configura e VLAN1 , si e sg interfata pe switch pe care putem seta IP, interfata vlan1 e interconnectata logic la toate interfetele fizice:   
+`(config)# interface vlan1`  
+`(config-line)# ip address IP MASK`   
+`(config-line)# description admin telnet`  
+`(config-line)# no shutdown`  
 verification `#do show ip interface brief`   
 
 
