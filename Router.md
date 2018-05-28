@@ -48,6 +48,37 @@ Requires an inband network connection which means that an administrator must acc
 
 
 
+***
+
+### Configure router:  
+
+1. Configure device name:   
+`hostname name`  
+
+2. Secure user EXEC mode:  
+`line console 0`  
+`password cisco`   
+`login`   
+
+3. Secure TELNET / SSH access:   
+`line vty 0 15`  
+`password class`  
+`login`   
+
+4. Secure Privileged Exec:   
+`enable secret password`   
+
+5. Secure all password in the config file:   
+`service password-encryption`  
+
+6. Configure SVI management:   
+`interface vlan 1`  
+`ip address ip-address subnet-mask`  
+`no shutdown`  
+
+7. Save configuration:   
+`copy running-config startup-config`  
+
 
 
  
