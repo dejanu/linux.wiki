@@ -31,13 +31,16 @@ IOS image + startup config journey: Flash -> RAM -> Changes made to running-conf
 
 
 1. Console  
-Out of Band access (aka via a dedicated channel) , maintenance purpose = requires a direct physical connection to the device to be configured  
+Out of Band access (aka via a dedicated channel) , maintenance purpose = requires a direct physical connection to the device to be configured   
 
 
 2. SSH (Secure Shell)   
 Remote secure CLI connection trough virtual interface   
-Unlike console SSH requires active networking services on the device   
-Requires an inband network connection which means that an administrator must access the router through one of the WAN or LAN interfaces 
+Unlike console, the  SSH requires active networking services on the device   
+Requires an _in-band_ network connection which means that an administrator must access the router through one of the WAN or LAN interfaces  
+
+In-band = configuration which requires the establishment of a network connection to the device  
+
 
 3. Telnet   
 Remote insecure CLI connection trough virtual interface    
