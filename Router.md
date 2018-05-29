@@ -31,7 +31,8 @@ IOS image + startup config journey: Flash -> RAM -> Changes made to running-conf
 
 
 1. Console  
-Out of Band access (aka via a dedicated channel) , maintenance purpose  
+Out of Band access (aka via a dedicated channel) , maintenance purpose = requires a direct physical connection to the device to be configured  
+
 
 2. SSH (Secure Shell)   
 Remote secure CLI connection trough virtual interface   
