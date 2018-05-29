@@ -94,7 +94,9 @@ EXPAND [network header]:
 
 ### Layers purpose
 
-**DATA LINK** 
+**DATA LINK**   
+
+Specifying the encapsulation method used for specific types of media  
 Allowing the upper layers to access the media   
 Accepting Layer 3 packets and packaging them into frames   
 Preparing network data for the physical network   
