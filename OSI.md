@@ -87,4 +87,21 @@ EXPAND [network header]:
 [Protocol] =  type of layer 4 protocol   
 [Header Checksum] =  data integrity in IP header  
 [Source IP] = packet filtering (Access Control List)  
-[Destination Ip] = routing criteria   
+[Destination Ip] = routing criteria     
+
+
+***
+
+### Layers purpose
+
+**DATA LINK** 
+Allowing the upper layers to access the media   
+Accepting Layer 3 packets and packaging them into frames   
+Preparing network data for the physical network   
+Controlling how data is placed and received on the media   
+Exchanging frames between nodes over a physical network media, such as UTP or fiber-optic   
+Receiving and directing packets to an upper layer protocol   
+Performing error detection   
+
+
+**NETWORK** 
