@@ -3,16 +3,16 @@
 
 * RAM (Random Access Memory)    
 Volatile Memory name SDRAM (Synchronous Dynamic RAM) used for:  
-- IOS image and running configuration file  
-- Routing table used to determine the best path for forwarding packets  
-- ARP cache used to map IP to MAC addresses  
-- Packet buffer  
+IOS image and running configuration file  
+Routing table used to determine the best path for forwarding packets  
+ARP cache used to map IP to MAC addresses  
+Packet buffer  
 
 * ROM (Read Only Memory)    
 Non Volatile with firmware and used for crucial operation instructions
-- Boot-up information aka bootstrap  
-- Power on self test for HW components  
-- Limited IOS as backup  
+Boot-up information aka bootstrap  
+Power on self test for HW components  
+Limited IOS as backup  
 
 * NVRAM (Non-Volatile Random Access Memory)    
 Non Volatile memory used as permanent storage for **startup-config** file   
