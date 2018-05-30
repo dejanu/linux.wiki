@@ -1,7 +1,11 @@
 ! For a switch to have an IP address , SVI (Switch Virtual Interface) must be configured, in order to manage the switch remotely.   
 ! **service password-encryption** = prevent all configured pwd to appear in plain text in config files    
  
-!  A default gateway address allows a switch to forward packets that originate on the switch to remote networks, and does not provide Layer 3 routing for PCs that are connected on that switch. A switch can still be accessible from Telnet as long as the source of the Telnet connection is on the local network. 
+!  A default gateway address allows a switch to forward packets that originate on the switch to remote networks, and does not provide Layer 3 routing for PCs that are connected on that switch. A switch can still be accessible from Telnet as long as the source of the Telnet connection is on the local network.    
+
+! A switch must have configured a default gateway , for remote access (e.g telnet), acctually he acts like a end device so it will have the same default gateway as a local host: `(config)#ip default-gateway 192.168.0.1`  
+  
+
 
 
 ## Cisco IOS modes:
