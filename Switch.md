@@ -151,7 +151,11 @@ Configure the VTY (Virtual Terminal) for secure Telnet/SSH from host to switch:
 
 `(config)#service password-encryption`  = encrypt all un-ncrypted pwd : console, enable password cisco  
 `#show running-config` = verify the configuration      
-`(config-line)#logging synchronous`  = separate routers output messages from admin commands
+`(config-line)#logging synchronous`  = separate routers output messages from admin commands   
+For line console 0 and line vty 0 15 setting password:   
+`(config-line)# password cisco`   
+`(config-line)# login`  
+`(config-line)# do show running-config` 
 
 
 
