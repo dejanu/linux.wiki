@@ -3,7 +3,8 @@ OUI = Oraganizational Unique Identifier from IANA
 EID = Equipment Identifier   
 
 router crossover router   
-switch straight switch straight router  
+switch crossover switch straight router     
+pc(layer3) crossover router(layer3)
 
 Types:  
 1) UNICAST: one NIC   
