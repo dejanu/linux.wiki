@@ -12,10 +12,12 @@ curl -H "Accept: application/xml" -H "Content-Type: application/xml" -X GET http
 
 For posting data:
 
-curl --data "param1=value1&param2=value2" http://hostname/resource   
-For file upload:
+curl --data "param1=value1&param2=value2" http://hostname/resource      
 
-curl --form "fileupload=@filename.txt" http://hostname/resource   
+
+For file upload:
+curl --form "fileupload=@filename.txt" http://hostname/resource       
+curl -T "{$(echo *.txt | tr ' ' ',')}" ftp://XXX/ -user YYY
 RESTful HTTP Post:
 
 curl -X POST -d @filename http://hostname/resource   
