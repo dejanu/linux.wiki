@@ -11,7 +11,7 @@ Creates a logical connection between sender and receiver.
 SENDER info: source port, source IP, source MAC   
 RECEIVER info: receiver port, receiver IP, receiver MAC  
 Transfer types:  
-* Reliable (sender confirmation): TCP  
+* Reliable (sender confirmation): TCP (e.g. email)    
 * Unreliable (best-effort): UDP (e.g video audio stream)    
 SEGMENTATION is done here ! 
 Device: Router  
