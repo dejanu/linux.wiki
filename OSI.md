@@ -17,7 +17,7 @@ RECEIVER info: receiver port, receiver IP, receiver MAC
  
 Transfer types:  
 * Reliable (sender confirmation): TCP (e.g. email-SMTP, webpage-HTTP)    
-* Unreliable (best-effort): UDP (e.g video audio stream-VOIP)    
+* Unreliable (best-effort): UDP (e.g video audio stream-VOIP, or DHCP)    
     
 VOD is based on TCP and not UDP, due to network bandwidth constrains;   
 TCP is  stateful (keeps track of state) and is connection oriented (prior to forwarding traffic a connection/session is established using a 3-way handshake), has order delivery for segments, resend lost segments and has flow control which ensures that the receiver is able to process the data    
