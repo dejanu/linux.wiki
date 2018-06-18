@@ -13,7 +13,8 @@ RECEIVER info: receiver port, receiver IP, receiver MAC
 Transfer types:  
 * Reliable (sender confirmation): TCP (e.g. email-SMTP, webpage-HTTP)    
 * Unreliable (best-effort): UDP (e.g video audio stream-VOIP)    
-SEGMENTATION is done here ! 
+SEGMENTATION is done here !    
+VOD is based on TCP and not UDP, due to network bandwidth constrains
 Device: Router  
  
 ### Network(3):  
