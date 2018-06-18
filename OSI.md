@@ -4,17 +4,26 @@ HTTPS,FTP,DHCP,SMTP,DNS,SMTP,IMAP,POP
 Formats / standardization of the data and hands it to layer 5.
 Encrypting and decryption of the data.   
 Data compression. 
-Telnet  
-### Session(5)   
+Telnet    
+
+### Session(5)     
+
+
 ### Transport(4):   
+SEGMENTATION is done here !   
 Creates a logical connection between sender and receiver.  
 SENDER info: source port, source IP, source MAC   
-RECEIVER info: receiver port, receiver IP, receiver MAC  
+RECEIVER info: receiver port, receiver IP, receiver MAC   
+ 
 Transfer types:  
 * Reliable (sender confirmation): TCP (e.g. email-SMTP, webpage-HTTP)    
 * Unreliable (best-effort): UDP (e.g video audio stream-VOIP)    
-SEGMENTATION is done here !    
-VOD is based on TCP and not UDP, due to network bandwidth constrains
+    
+VOD is based on TCP and not UDP, due to network bandwidth constrains;   
+TCP is  stateful (keeps track of state) and is connection oriented (prior to forwarding traffic a connection/session is established), has order delivery for segments, resend lost segments and has flow control which ensures that the receiver is able to process the data  
+      
+
+
 Device: Router  
  
 ### Network(3):  
