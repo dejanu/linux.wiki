@@ -102,6 +102,12 @@ EXPAND [network header]:
 
 ***
 
+
+EXPAND [transport header] used to  identify and manage each segment:    
+TCP segments header 20 bytes:[Source Port] [Destination Port] [Sequence Number] [Ack Number] [Window Size] [Checksum]    
+UDP datagrams header 8 bytes: [Source Port] [Destination Port] [Length] [Checksum] 
+   
+
 ### Layers purpose
 
 **DATA LINK**   
