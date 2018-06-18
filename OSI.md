@@ -20,7 +20,7 @@ Transfer types:
 * Unreliable (best-effort): UDP (e.g video audio stream-VOIP)    
     
 VOD is based on TCP and not UDP, due to network bandwidth constrains;   
-TCP is  stateful (keeps track of state) and is connection oriented (prior to forwarding traffic a connection/session is established), has order delivery for segments, resend lost segments and has flow control which ensures that the receiver is able to process the data    
+TCP is  stateful (keeps track of state) and is connection oriented (prior to forwarding traffic a connection/session is established using a 3-way handshake), has order delivery for segments, resend lost segments and has flow control which ensures that the receiver is able to process the data    
 UDP main feature is quick flow of data, pieces of communication in UDP are caller **datagrams**   
 
 
