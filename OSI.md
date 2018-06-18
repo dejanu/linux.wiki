@@ -117,8 +117,12 @@ Performing error detection
 
 
 **TRANSPORT**    
+Segments data into blocks that can be reassembled in proper sequence at the destination device  
 The source and destination ports are placed withing the segment.   
 The segments are encapsulated within a IP packet which contains IP address of the source and destination.  
-_SOCKET_ == IP:PORT, sockets enable multiple processes running on a client, to distinguish themselves from each other.  
+_SOCKET_ == IP:PORT, sockets enable multiple processes running on a client, to distinguish themselves from each other.   
+Multiplexing multiple communication streams for many applications on the same network  
+Managing the reliability requirements if any.
+ 
  
  
