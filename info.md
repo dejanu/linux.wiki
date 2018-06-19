@@ -56,6 +56,8 @@ IPpatterns:
 
 0000 0000 = 0   
 1111 1111 = 255   
+subnet mask : identifies the hosts  
+ 
 
 IP addr type:  
 1) Network address: network/id name = can not be set
@@ -98,4 +100,4 @@ BA:35.x.255.255 /24
 NA: 1011 1100 = 188
 BA: 1011 1101 = 189
     
-Tota Ip-uri: 2^17
+Total Ip-uri: 2^17
