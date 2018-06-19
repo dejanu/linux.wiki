@@ -121,6 +121,10 @@ Exchanging frames between nodes over a physical network media, such as UTP or fi
 Receiving and directing packets to an upper layer protocol   
 Performing error detection   
 
+**NETWORK**  
+Addressing   
+
+   
 
 **TRANSPORT**    
 Segments data into blocks that can be reassembled in proper sequence at the destination device  
