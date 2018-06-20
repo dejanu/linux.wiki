@@ -83,6 +83,8 @@ EXPAND [data link trailer]:
 [Frame Stop] 
 
 
+
+
 ***   
 
 EXPAND [network header]:   
@@ -122,8 +124,14 @@ Receiving and directing packets to an upper layer protocol
 Performing error detection   
 
 **NETWORK**  
-Addressing   
+Addressing levels : network and host  
+The router forwards the packets based on network portion of IP address  
+Levels of hierarchy: network, sub-network, host 
 
+ ![Broadcast domain](https://cdn.networklessons.com/wp-content/uploads/2016/11/xrouter-breaks-broadcast-domain.png.pagespeed.a.ic.FzR4ox_5t4.png)
+
+Switches propagate broadcast out on all interfaces (except the one on which it was received)  
+Router DO NOT propagate broadcast, each router interface (GE 0/0,FE 0/0) is connected to a certain broadcast domain.  
    
 
 **TRANSPORT**    
