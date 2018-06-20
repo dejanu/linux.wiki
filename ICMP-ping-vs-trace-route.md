@@ -13,7 +13,7 @@ Step 1 Send ICMP8 with TTL=1 first time, then you increment the TTL
 Step2 First router drops the packet and responds with ICMP11 (with his IP as source IP)=> take the source IP and put it in the cmd output  
 Step 3 Send ICMP8 with TTL=2  
 
-
+IP NEXT HOP = ip ul de pe interfata routerului vecin
 
 
 
