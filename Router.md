@@ -79,6 +79,8 @@ Requires an inband network connection which means that an administrator must acc
 `interface vlan 1`  
 `ip address ip-address subnet-mask`  
 `no shutdown`  
+`no ip address`  
+
 
 7. Save configuration:   
 `copy running-config startup-config`    
