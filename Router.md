@@ -105,7 +105,7 @@ DHCP
 ```
 (config)# ip dhcp excluded-address IP_MIN IP_MAX   20.1  20.49  
 (config)# ip dhcp pool s10  
-(dhcp-config)#network 192.168.10.20 255.255.255.255.0  
+(dhcp-config)#network 192.168.10.20 255.255.255.255.0  #range
 (dhcp-config)#default-router 192.168.10.50  
-(dhcp-config)#lease  
+(dhcp-config)#lease  D H M
 '''
