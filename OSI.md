@@ -126,7 +126,7 @@ Performing error detection
 **NETWORK**  
 Addressing levels : network and host  
 The router forwards the packets based on network portion of IP address  
-Levels of hierarchy: network, sub-network, host 
+Levels of hierarchy: network, sub-network , host 
 
  ![Broadcast domain](https://cdn.networklessons.com/wp-content/uploads/2016/11/xrouter-breaks-broadcast-domain.png.pagespeed.a.ic.FzR4ox_5t4.png)
 
