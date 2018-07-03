@@ -1,12 +1,15 @@
 ### Application(7):   
-HTTPS,FTP,DHCP,SMTP,DNS,SMTP,IMAP,POP  
+HTTPS,FTP,DHCP,SMTP,DNS,SMTP,IMAP,POP    
+
+
 ### Presentation(6):   
 Formats / standardization of the data and hands it to layer 5.
 Encrypting and decryption of the data.   
 Data compression. 
-Telnet    
+MPEG,GIF,JPEG   
 
-### Session(5)     
+### Session(5)   
+Handles the exchange of information, restart sessions,    
 
 
 ### Transport(4):   
