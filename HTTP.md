@@ -25,6 +25,7 @@ eg REST url: http://domain.com/search/ford/car
 - create or update resource on server (mostly CREATE);  
 - the data is send in the body of the HTTP request;  
 - the parameters can be send in the url query and in the body of the HTTP request;  
+- "Resend or Leave Page" - browsers do not reissue POST request  
 - NON-IDEMPOTENT (creates the same resource multiple times, eg contact form)  
 
 * idempotent = HTTP method that can be called many times , and has the same outcome each time f(f(x)) = f(x)    
