@@ -13,4 +13,8 @@ The DNS servers are queried for any name that has to be resolved into an IP addr
 Common examples include server names for URLs typed into an Internet browser. The DNS resolver cache will contain a history of names that have been resolved recently   
 
 `ipconfig /displaydns`  
-`ipconfig /flushdns`
+`ipconfig /flushdns`   
+
+eg. example.com = SecondLevelDomain.TopLevelDomain  
+When a DNS server receives a request for a name translation that is not within its DNS zone, the DNS server forwards the request to another DNS server within the proper zone for translation.  
+
