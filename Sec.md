@@ -1,3 +1,20 @@
+### Interview questions  
+
+1. What is the difference between a session and a session token?
+
+The web app creates a session for each user in order to process the series of request that originate from each unique user.  
+The session = set of data structures held on the server in order to track the state of the users interaction with the web app  
+The token = unique string that  identifies a session  
+Session state could be passed in "set-cookie" header in the HTTP response, and the browser will return the same information in the "cookie" header
+
+2. Identification Authentification Authorization ? 
+
+Identification happens before atuhentification, and is the process of having user to indetify themself to the system (e.g username)
+Authenticating a user involves establishing that the user is in fact who he claims to be (e.g the verification of the identity be the specification of a password)
+Authorization represents what the user can access on the system.
+
+
+
 ### Common threats:
 
 1. Viruses,worms and trojans = malicious software and arbitrary code running on user device  
