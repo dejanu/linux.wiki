@@ -48,6 +48,11 @@ If Destination IP is on the same network => Device will search the arp table for
 # ARP spoofing (poisoning)  
 Attacker replies to ARP requests , giving his own MAC address, so the victim will have his arp cache with the wrong MAC address . ARP does not provide a method to authenticate  ARP replys. A mitigation technique is DYnamica ARP Inspection (DIA).
 
+***
+
+# Directory Traversal (Path Traversal)  
+Aims to access files outside of the web root folder.
+  [owasp](https://www.owasp.org/index.php/Path_Traversal)
 
 
 
