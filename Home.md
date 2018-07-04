@@ -1,3 +1,6 @@
+_CURL specify multiple url in the same command vs WGET when you want to download files_  
+
+
 **GET:**
 
 with JSON:
