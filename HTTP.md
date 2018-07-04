@@ -2,8 +2,12 @@
 
 _Connectionless and Stateless protocol build on top of TCP_     
 
-connectionless = the client makes a request and then disconnects from the server and when the response is ready the server re-establish the connection  
-stateless = each request/response transaction is treated independently , cookies and sessions are used to track the state, clientul si server-ul stiu unul despre altul pe durata unui request? 
+Connectionless = the client makes a request and then disconnects from the server and when the response is ready the server re-establish the connection  
+Stateless = each request/response transaction is treated independently , cookies and sessions are used to track the state, clientul si server-ul stiu unul despre altul pe durata unui request? 
+  
+[base](https://assertible.com/blog/7-http-methods-every-web-developer-should-know-and-how-to-test-them)
+***
+  
 
 HTTP message consist of one ore more headers, each on separate line, followed by a blank line. 
 
