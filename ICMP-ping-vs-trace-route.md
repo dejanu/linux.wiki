@@ -1,4 +1,9 @@
-### Internet Control Message  
+### Internet Control Message    
+
+The ping command uses the Internet Control Message Protocol (ICMP) and verifies Layer 3 connectivity.    
+The trace route  returns a list of hops as a packet is routed through a network.  
+ 
+
 
 1. ICMP type 8 Request - used for Ping    
 2. ICMP type 0 Reply - used for Ping reply  
