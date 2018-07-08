@@ -110,4 +110,16 @@ DHCP
 (dhcp-config)#network 192.168.10.20 255.255.255.255.0  #range
 (dhcp-config)#default-router 192.168.10.50  
 (dhcp-config)#lease  D H M
-'''
+'''   
+***
+
+**Securing router**: 
+
+``` 
+Router(config)# service password-encryption  
+Router(config)# security password min-length 8 //specify min length for passwords  
+Router(config)#login block-for 120 attempts 3 within 60  //block login for 2 min if 3 failed login in 1 min 
+Router(config)#line vty 0 4 //go to config-line  
+Router(config-line)#exec-timeout 10  //if user idle then disconnect , it works for console,VTY adn aux ports  
+Router(config-line)#end
+```
