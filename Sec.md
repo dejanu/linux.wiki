@@ -9,8 +9,8 @@ Session state could be passed in "set-cookie" header in the HTTP response, and t
 
 2. Identification Authentification Authorization ? 
 
-Identification happens before atuhentification, and is the process of having user to indetify themself to the system (e.g username)
-Authenticating a user involves establishing that the user is in fact who he claims to be (e.g the verification of the identity be the specification of a password)
+Identification happens before atuhentification, and is the process of having user to indetify themself to the system (e.g username).   
+Authenticating a user involves establishing that the user is in fact who he claims to be (e.g the verification of the identity be the specification of a password).   
 Authorization represents what the user can access on the system.
 
 
