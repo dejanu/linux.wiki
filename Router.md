@@ -110,7 +110,7 @@ DHCP
 (dhcp-config)#network 192.168.10.20 255.255.255.255.0  #range
 (dhcp-config)#default-router 192.168.10.50  
 (dhcp-config)#lease  D H M
-'''   
+```   
 ***
 
 **Securing router**: 
