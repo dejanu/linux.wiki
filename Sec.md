@@ -26,6 +26,14 @@ Authentication, authorization, and accounting (AAA, or “triple A”) network s
 5. Data interception and theft = capture private information from an organization network 
 6. Identity theft = steal login credential of a user in order to access private data
 
+### Firewall:  
+Types network firewall, host-based firewall;    
+Filtering techniques:  
+- Packet filtering (allow access based on IP or MAC address)  
+- URL filtering (based on specific URL or keywords)  
+- Application filtering (based on specific application types based on port numbers)  
+- Stateful packet inspection (SPI incoming packet must be legitimate response to request from internal hosts) 
+
 
 ***
 
