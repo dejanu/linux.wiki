@@ -16,7 +16,10 @@ response: %SSH-5-enabled: SSH 1.99
 
 ***
 
-Keys = public and private   
+Which two steps are required before SSH can be enabled on a Cisco router  
+Give the router a hostname and domain name  
+Generate a set of secret keys to be used for encryption and decryption  
+
 
 
 
