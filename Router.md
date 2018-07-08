@@ -72,7 +72,7 @@ Requires an inband network connection which means that an administrator must acc
 4. Secure Privileged Exec:   
 `(config) # enable secret passname`   
 
-5. Secure all password in the config file:   
+5. Secure all password encryption of all passwords that are unencrypted in the config file:   
 `service password-encryption`  
 
 6. Configure SVI management:   
