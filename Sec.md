@@ -11,7 +11,9 @@ Session state could be passed in "set-cookie" header in the HTTP response, and t
 
 Identification happens before atuhentification, and is the process of having user to indetify themself to the system (e.g username).   
 Authenticating a user involves establishing that the user is in fact who he claims to be (e.g the verification of the identity be the specification of a password).   
-Authorization represents what the user can access on the system.
+Authorization represents what the user can access on the system.  
+
+Authentication, authorization, and accounting (AAA, or “triple A”) network security services provide the primary framework to set up access control on a network device. AAA is a way to control who is permitted to access a network (authenticate), what they can do while they are there (authorize), and what actions they perform while accessing the network (accounting).
 
 
 
