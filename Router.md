@@ -58,7 +58,7 @@ Requires an inband network connection which means that an administrator must acc
 1. Configure device name:   
 `(config) # hostname name`  
 
-2. Secure user EXEC mode:  
+2. Secure CONSOLE LINE:  
 `(config) # line console 0`  
 `(config-line) #password cisco`   
 `(config-line) #login`   
