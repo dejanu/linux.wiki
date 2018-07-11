@@ -94,8 +94,15 @@ Requires an inband network connection which means that an administrator must acc
 *description description-text   
 *ip address ip subnet  
 *no shutdown
-*Verify: `# shof ip interface brief`   
+*Verify: `# show ip interface brief`     
 
+```
+HQ(config)#interface fasteternet 0/1
+HQ(config-if)#ip address 172.16.1.1 255.255.255.0
+HQ(config-if)#description Legatura cu LAN2
+HQ(config-if)#no shutdown
+HQ(config-if)#exit
+```
 
 
  
