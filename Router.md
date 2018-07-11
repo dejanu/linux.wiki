@@ -69,8 +69,9 @@ Requires an inband network connection which means that an administrator must acc
 `(config-line) # login`   
 
 4. Secure Privileged Exec:   
-`(config) # enable secret passname`   
-
+`(config) # enable secret passname`  //hash MD5 same hash for different pwd lenghts  
+`(config) # enable password passname` //uses plain text and needs separate encrypting   
+   
 5. Secure all password encryption of all passwords that are unencrypted in the config file:   
 `service password-encryption`  
 
