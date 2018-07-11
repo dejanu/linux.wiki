@@ -39,9 +39,8 @@ Remote secure CLI connection trough virtual interface
 Unlike console, the  SSH requires active networking services on the device   
 Requires an _in-band_ network connection which means that an administrator must access the router through one of the WAN or LAN interfaces  
 
-In-band = configuration which requires the establishment of a network connection to the device  
-
-
+In-band = configuration which requires the establishment of a network connection to the device (TELNET and SSH)  
+  
 3. Telnet   
 Remote insecure CLI connection trough virtual interface    
 Requires an inband network connection which means that an administrator must access the router through one of the WAN or LAN interfaces   
