@@ -22,8 +22,9 @@ Non Volatile memory used as permanent storage for IOS files and log file, and ba
 
 
 **When a router or switch  is rebooted the IOS is copied from flash into RAM .    
-IOS image + startup config journey: Flash -> RAM -> Changes made to running-config -> save to startup config in NVRAM**
+IOS image + startup config journey: Flash -> RAM -> Changes made to running-config -> save to startup config in NVRAM**   
 
+Perform POST and load bootstrap program ----> locate and load Cisco IOS software --->  locate and load startup configuration file  
 
 ***  
 
