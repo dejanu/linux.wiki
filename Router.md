@@ -9,7 +9,7 @@ ARP cache used to map IP to MAC addresses
 Packet buffer  
 
 * ROM (Read Only Memory)    
-Non Volatile with firmware and used for crucial operation instructions
+Non Volatile with firmware and used for crucial operation instructions aka basic diagnostic sw  
 Boot-up information aka bootstrap  
 Power on self test for HW components  
 Limited IOS as backup  
