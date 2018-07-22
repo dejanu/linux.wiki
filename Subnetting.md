@@ -1,4 +1,7 @@
-**Subnetting** =  create smaller broadcast domains in order to reduce the size of the network  
+**Subnetting** =  create smaller broadcast domains in order to reduce the size of the network    
+
+SLSM = Same Length Subnet Mask  
+VLSM =  Variable Length Subnet Mask
 
 * reduces overall network traffic   
 * improves network performance  
