@@ -25,6 +25,7 @@
 ## Cisco IOS interfaces:  
 
 1. SVI (Switch Virtual Interface) - For a Switch to Have an IP a SVI must be configured:  
+The SVI provides a virtual interface for remote access to the switch:  
 `SwitchA(config)# interface vlan 1 | fastEthernet 0/1 `  
 `SwitchA(config-if)# ip address 192.168.1.1 255.255.255.0`   
 `SwitchA(config-if)# no shutdown`     
