@@ -7,9 +7,8 @@ VLSM =  Variable Length Subnet Mask
 * improves network performance  
 * implement security policy (which subnets are allowed to communicate together)    
 
-!!! Every interface on a router is connected to a network   
-
-
+!!! Every interface on a router is connected to a network. The IP and the mask from each interface is used to specify a broadcast domain.  
+   
  IPV4 subnets are created using one or more of the HOST bits as NETWORK bits ->   
  Imprumutam unu sau mai multi biti din pardea de HOST si il folosim ca bit de NETWORK(retea)   
   
