@@ -11,8 +11,8 @@ VLSM =  Variable Length Subnet Mask
 
 
  IPV4 subnets are created using one or more of the HOST bits as NETWORK bits ->   
+ Imprumutam unu sau mai multi biti din pardea de HOST si il folosim ca bit de NETWORK(retea)   
   
-
 **Classful Subnets Mask **  
 
 1. Class A 
