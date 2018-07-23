@@ -129,7 +129,8 @@ Performing error detection
 **NETWORK**  
 Addressing levels : network and host  
 The router forwards the packets based on network portion of IP address  
-Levels of hierarchy: network, sub-network , host 
+Levels of hierarchy: network, sub-network , host   
+Provided services: **routing packets; encapsulate packet from Transport Layer**
 
  ![Broadcast domain](https://cdn.networklessons.com/wp-content/uploads/2016/11/xrouter-breaks-broadcast-domain.png.pagespeed.a.ic.FzR4ox_5t4.png)
 
@@ -144,7 +145,7 @@ The segments are encapsulated within a IP packet which contains IP address of th
 _SOCKET_ == IP:PORT, sockets enable multiple processes running on a client, to distinguish themselves from each other.   
 Multiplexing multiple communication streams for many applications on the same network  
 Managing the reliability requirements if any.  
-Provides services like: error recovery ; flow control and connection establishment
+Provides services like: **error recovery ; flow control and connection establishment**
  
  
  
