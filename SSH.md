@@ -26,7 +26,8 @@ Generate a set of secret keys to be used for encryption and decryption
 * sshd - OpenSSH SSH daemon (SSHD is the server and SSH is the client) .  
 * ssh-keygen - generates RSA key (ask for a file in which will store the **private** key) and the **public key** is stored in a file with the same name, but with **.pub** appended.   
 On the client side run `ssh-keygen` it will result `~/.ssh/id_rsa (private key)` and `/.ssh/id_rsa.pub (public key)`   
-On the server side the **public key** goes on the server in the file `.ssh/authorized_keys`
+On the server side the **public key** goes on the server in the file `.ssh/authorized_keys`   
+* SSH clients store host keys for hosts they have ever connected to. These stored host keys are called known host keys, and the collection is often called **known_hosts** in `~/.ssh/` directory.
 
 
 
