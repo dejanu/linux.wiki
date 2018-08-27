@@ -22,7 +22,11 @@ Generate a set of secret keys to be used for encryption and decryption
 
 
 ***
-*Login using another port besides 22 : `ssh user@192.168.1.1 -p 26` 
+* Login using another port besides 22 : `ssh user@192.168.1.1 -p 26`   
+* sshd - OpenSSH SSH daemon (SSHD is the server and SSH is the client) .  
+* ssh-keygen - generates RSA key (ask for a file in which will store the **private** key) and the **public key** is stored in a file with the same name, but with **.pub** appended.   
+On the client side run `ssh-keygen` it will result `~/.ssh/id_rsa (private key)` and `/.ssh/id_rsa.pub (public key)`   
+On the server side the **public key** goes on the server in the file `.ssh/authorized_keys`
 
 
 
