@@ -7,7 +7,7 @@ response: %SSH-5-enabled: SSH 1.99
 //create local database with user and pwd   
 (config)# username popescu secret cisco //with md5  
 (config)# line vty 0 15     
-(config-line)#login logout    
+(config-line)#login local    
 //the default transport protocol is all      
 (config-line)#transport input ssh  
 (config-line)#transport output ssh
