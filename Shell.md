@@ -40,4 +40,11 @@ $echo $AGE
 42
 $exit
 ```  
+- Examples of environment variables: $PATH, $PWD, $HOME, $USER;  
+   - $PATH aka executable search path, contains a list of directories in which the shell will look in for a program when it is called ;  
+`$ echo $PATH` . 
+`/Library/Frameworks/Python.framework/Versions/3.6/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/go/bin:/Applications/Visual Studio Code.app/Contents/Resources/app/bin` (values for $PATH env are separated by colon operator : ) . 
+-  When are shell var is exported to env var, it will be available as long as the current process lives:  
+`export PATH=$PATH:/place/with/the/file` - Ephemere   
+In order to make the variable persistent add `export PATH=$PATH:/place/with/the/file` line in the ~/.bash_profile, ~/.bashrc, or ~/.profile . 
 
