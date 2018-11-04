@@ -1,5 +1,5 @@
 **Shell variables** . 
-- are not inherited by processes launched by a shell (by default the processes do not communicate between them) . 
+- are not inherited by processes launched by the current shell (by default the processes do not communicate between them) . 
 ```shell   
 $ AGE=42; echo $AGE
 42
@@ -23,4 +23,21 @@ The shell vars come from 3 sources:
  - From startup files /etc/profile/, ~/.bash_profile, ~/.bashrc;
  - Set manually by the user from the shell prompt    
 
-- Display all shell variables, run: `$ set `
+- Display all shell variables, run: `$ set `   
+
+*** 
+**Environment variables** .   
+- are inherited by each launched process   
+- Display all the env variables, run: `$ env` .   
+- To make a shell variable an environment variable, run: `export var_name` . 
+
+```shell   
+$ AGE=42; echo $AGE
+42   
+$ export AGE
+$bash
+$echo $AGE
+42
+$exit
+```  
+
