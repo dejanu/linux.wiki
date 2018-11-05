@@ -1,3 +1,9 @@
+  
+
+
+![Shell types: Login/Non-Login Interactive/Non-Interactive](http://www.mehnle.net/software/bash-startup-diagram.png)
+
+
 **Shell variables** . 
 - are not inherited by processes launched by the current shell (by default the processes do not communicate between them) . 
 ```shell   
@@ -30,7 +36,7 @@ Running set without any parameters will list shell variables, environmental vari
 **Environment variables** .   
 - are inherited by each launched process   
 - Display all the env variables, run: `$ env` .   
-- To make a shell variable an environment variable, run: `export var_name`    
+- To make a shell variable an environment variable, run: `$ export var_name`    
 - _Environment variables are only passed to child processes_, there isn't a buit-in way of setting environment variables in the parent shell
 ```shell   
 $ AGE=42; echo $AGE
@@ -47,5 +53,9 @@ $exit
 `/Library/Frameworks/Python.framework/Versions/3.6/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/go/bin:/Applications/Visual Studio Code.app/Contents/Resources/app/bin` (values for $PATH env are separated by colon operator : ) . 
 -  When are shell var is exported to env var, it will be available as long as the current process lives:  
 `export PATH=$PATH:/place/with/the/file` - Ephemere   
-In order to make the variable persistent add `export PATH=$PATH:/place/with/the/file` line in the ~/.bash_profile, ~/.bashrc, or ~/.profile . 
+In order to make the variable persistent add `export PATH=$PATH:/place/with/the/file` line in the ~/.bash_profile, ~/.bashrc, or ~/.profile .   
+
+- Revert an environment variable to shell variable `$ export -n var_name` or to completely unset the variable `$ unset var_name`   
+
+
 
