@@ -24,6 +24,7 @@ The shell vars come from 3 sources:
  - Set manually by the user from the shell prompt    
 
 - Display all shell variables, run: `$ set `   
+Running set without any parameters will list shell variables, environmental variables, local variables, and shell functions  
 
 *** 
 **Environment variables** .   
