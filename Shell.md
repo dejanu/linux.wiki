@@ -24,14 +24,14 @@ The shell vars come from 3 sources:
  - Set manually by the user from the shell prompt    
 
 - Display all shell variables, run: `$ set `   
-Running set without any parameters will list shell variables, environmental variables, local variables, and shell functions  
+Running set without any parameters will list shell variables, environmental variables, local variables, and shell functions, so just pipe it `$set | less`     
 
 *** 
 **Environment variables** .   
 - are inherited by each launched process   
 - Display all the env variables, run: `$ env` .   
-- To make a shell variable an environment variable, run: `export var_name` . 
-
+- To make a shell variable an environment variable, run: `export var_name`    
+- _Environment variables are only passed to child processes_, there isn't a buit-in way of setting environment variables in the parent shell
 ```shell   
 $ AGE=42; echo $AGE
 42   
