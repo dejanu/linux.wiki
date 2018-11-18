@@ -18,7 +18,9 @@ response: %SSH-5-enabled: SSH 1.99
 
 Which two steps are required before SSH can be enabled on a Cisco router  
 Give the router a hostname and domain name  
-Generate a set of secret keys to be used for encryption and decryption     
+Generate a set of secret keys to be used for encryption and decryption      
+
+o authenticate using SSH keys, a user must have an SSH key pair (Public and Private key). On the remote server, the list of public keys is maintained (usually) in the ~/.ssh/authorized_keys directory. When the client connects to the remote server using the public key, the server checks for it and sends an encrypted message which can only be decrypted with the associated private key at the client side
 
 
 ***
