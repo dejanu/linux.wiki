@@ -17,14 +17,19 @@ response: %SSH-5-enabled: SSH 1.99
 ***
 
 Which two steps are required before SSH can be enabled on a Cisco router  
-Give the router a hostname and domain name  
+Give the router a host-name and domain name  
 Generate a set of secret keys to be used for encryption and decryption      
+ 
+SSH Login:
+* Password based:
 
-To authenticate using SSH keys, a user must have an SSH key pair (Public and Private key). On the remote server, the list of public keys is maintained (usually) in the ~/.ssh/authorized_keys directory. When the client connects to the remote server using the public key, the server checks for it and sends an encrypted message which can only be decrypted with the associated private key at the client side
+* Public key based:
 
+To authenticate using SSH keys, a user must have an SSH key pair (Public and Private key). On the remote server, the list of **public keys** is maintained (usually) in the `~/.ssh/authorized_keys` . When the client connects to the remote server using the public key, the server checks for it and sends an encrypted message which can only be decrypted with the associated private key at the client side.
 
 ***
-* Login using another port besides 22 : `ssh user@192.168.1.1 -p 26`   
+* Login using another port besides 22 : `ssh user@192.168.1.1 -p 26`  
+* Login and specifying the location of public key: ` ssh -i sshkey.public user@localhost`  
 * sshd - OpenSSH SSH daemon (SSHD is the server and SSH is the client) .  
 * SSH can use either "RSA" (Rivest-Shamir-Adleman) or "DSA" ("Digital Signature Algorithm") keys.  
 * ssh-keygen - generates RSA key (ask for a file in which will store the **private** key) and the **public key** is stored in a file with the same name, but with **.pub** appended.   
