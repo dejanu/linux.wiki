@@ -66,10 +66,19 @@ In order to make the variable persistent add `export PATH=$PATH:/place/with/the/
 
 
 ***
-### FileSystem   
+### Files stickybit/user/group/other     
 
-- the ownership of files and directories is based on the default `uid`  
-and `gid` so the process is launched with the corresponding privileges    
+- the *default permissions*  when a **file** is created are *666* `rw- rw- rw-` and for a **directory** *default permissions* are 777 `rwx rwx rwx` but most of the systems overwrite this at boot time with the program **umask** (0002 or 0022).    
+!!! The final permission of a file is the result of a logical AND operation between the negation of the umask and the default permission .
+
+- the umask is read from right to left and trailing zeros are ignored:   
+`bash
+0755  —- None of the special bits set
+1755  —- Sticky bit set
+2755  —- SGID bit set
+4755  —- SUID bit se
+`
+- the ownership of files and directories is based on the default `uid` and `gid` so the process is launched with the corresponding privileges    
  - when `setuid` bit is on, the file/process it's **not** run with the privileges of the user who launched it , but with the privileges of the file owner instead e.g `/usr/bin/passwd` cmd (which alters the content of `/etc/shadow`) it run by some user with root privileges. 
  - `-rwsr-xr-x. 1 root root 27768 Feb 11  2017 /bin/passwd` setuid is set, we have `s` in place of `x`  
  - another command is switch user `su` 
