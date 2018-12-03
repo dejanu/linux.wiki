@@ -79,11 +79,17 @@ In order to make the variable persistent add `export PATH=$PATH:/place/with/the/
 4755  —- SUID bit set
 ```
 - the ownership of files and directories is based on the default `uid` and `gid` so the process is launched with the corresponding privileges    
- - when `setuid` bit is on, the file/process it's **not** run with the privileges of the user who launched it , but with the privileges of the file owner instead e.g `/usr/bin/passwd` cmd (which alters the content of `/etc/shadow`) it is run with root privileges. 
- - `-rwsr-xr-x. 1 root root 27768 Feb 11  2017 /bin/passwd` setuid is set, we have `s` in place of `x`  
- - another command is switch user `su` 
- - If a capital “S” appears in the owner’s execute field, it indicates that the setuid bit is on, and the execute bit “x” for the owner of the file is off or denied, set SUID `#chmod 4555 path_to_file`
+ 
+- when `setuid` bit is on, the file/process it's **not** run with the privileges of the user who launched it , but with the privileges of the file owner instead e.g `/usr/bin/passwd` cmd (which alters the content of `/etc/shadow`) it is run with root privileges. Another command is switch user `su` 
+- The setuid permission displayed as an “s” in the owner’s execute field.`-rwsr-xr-x /bin/passwd` 
+- set SUID `#chmod 4555 path_to_file` or `#chmod u+s path_to_file`
 
+- when `setgid` bit is on m the file/process is run with **group** permissions 
+- The setgid permission displays as an “s” in the group’s execute field
+- set SGID `#chmod 2555 path_to_file` or `#chmod g+s path_to_file`  
+
+- when STICKY BIT is set to on, - t refers to when the execute permissions are on `drwxrwxrwt  2   sys   sys   512   Jan 26 11:02  /var/tmp`
+- set Sticky Bit , `#chmod +t path_to_dir` or `#chmod 155 path_to_dir`
 
 
 
