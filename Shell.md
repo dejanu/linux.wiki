@@ -78,13 +78,33 @@ In order to make the variable persistent add `export PATH=$PATH:/place/with/the/
 2755  —- SGID bit set
 4755  —- SUID bit set
 ```
-- the ownership of files and directories is based on the default `uid` and `gid` so the process is launched with the corresponding privileges    
+- the ownership of files and directories is based on the default `uid` and `gid` so the process is launched with the corresponding privileges, so  providing elevated privileges temporarily during execution is achieved with SUID or SGID    
  
-- when `setuid` bit is on, the file/process it's **not** run with the privileges of the user who launched it , but with the privileges of the file owner instead e.g `/usr/bin/passwd` cmd (which alters the content of `/etc/shadow`) it is run with root privileges. Another command is switch user `su` 
+- when `setuid` bit is on, the file/process it's **not** run with the privileges of the user who launched it , but with the privileges of the file owner instead e.g `/usr/bin/passwd` cmd (which alters the content of `/etc/shadow`). E.g:  
+  
+ 
 - The setuid permission displayed as an “s” in the owner’s execute field.`-rwsr-xr-x /bin/passwd` 
 - set SUID `#chmod 4555 path_to_file` or `#chmod u+s path_to_file`
+```bash
 
-- when `setgid` bit is on m the file/process is run with **group** permissions 
+-rwsr-xr-x 1 root root 34904 Mar 12  2014 /bin/su
+
+-rwsr-xr-x 1 root root 40760 Sep 26  2013 /bin/ping
+
+-rwsr-xr-x 1 root root 77336 Apr 28  2014 /bin/mount
+
+-rwsr-xr-x 1 root root 53472 Apr 28  2014 /bin/umount
+
+-rwsr-xr-x 1 root root 66352 Dec  7  2011 /usr/bin/chage
+
+-rwsr-xr-x 1 root root 30768 Feb 22  2012 /usr/bin/passwd
+
+---s--x--x 1 root root 123832 Nov 22  2013 /usr/bin/sudo
+
+-rwsr-xr-x 1 root root 51784 Nov 23  2013 /usr/bin/crontab
+```
+
+- when `setgid` bit is set the file/process is run with **group** permissions 
 - The setgid permission displays as an “s” in the group’s execute field
 - set SGID `#chmod 2555 path_to_file` or `#chmod g+s path_to_file`  
 
