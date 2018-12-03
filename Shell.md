@@ -88,8 +88,8 @@ In order to make the variable persistent add `export PATH=$PATH:/place/with/the/
 - The setgid permission displays as an “s” in the group’s execute field
 - set SGID `#chmod 2555 path_to_file` or `#chmod g+s path_to_file`  
 
-- when STICKY BIT is set to on, - t refers to when the execute permissions are on `drwxrwxrwt  2   sys   sys   512   Jan 26 11:02  /var/tmp`
-- set Sticky Bit , `#chmod +t path_to_dir` or `#chmod 155 path_to_dir`
+- when STICKY BIT is set to on the owner of the directory, and the owner of a file can remove files within said directory, for example `/tmp` directory
+- set Sticky Bit , `#chmod +t path_to_dir` or `#chmod 155 path_to_dir` - t refers to when the execute permissions are on `drwxrwxrwt  2   sys   sys   512   Jan 26 11:02  /var/tmp`
 
 
 
