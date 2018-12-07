@@ -4,11 +4,11 @@
 ![Shell types: Login/Non-Login Interactive/Non-Interactive](http://www.mehnle.net/software/bash-startup-diagram.png)   
 
 
-/etc/profile		system-wide settings and actions (login shells only)  
-~/.bash_profile		user-specific settings and actions (login shells only)  
-~/.bashrc		user-specific settings and actions (all non-login shells, i.e. sub-shells and shell scripts, in particular cron scripts)   
-~/.xsession		user-specific settings and actions (executed once on start of X session)   
-~/.bash_logout		user-specific clean-up actions (executed on termination of login shells)
+`/etc/profile`		system-wide settings and actions (login shells only, used for any shell korn, bash, zshell)  
+`~/.bash_profile`	user-specific settings and actions (login shells only)  
+`~/.bashrc`		user-specific settings and actions (all non-login shells, i.e. sub-shells and shell scripts, in particular cron scripts)   
+`~/.xsession`		user-specific settings and actions (executed once on start of X session)   
+`~/.bash_logout`		user-specific clean-up actions (executed on termination of login shells)
 
 
 **Shell variables** . 
