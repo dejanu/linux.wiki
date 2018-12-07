@@ -6,7 +6,13 @@
 
 `/etc/profile`		system-wide settings and actions (login shells only, used for any shell korn, bash, zshell)  
 `~/.bash_profile`	user-specific settings and actions (login shells only)  
-`~/.bashrc`		user-specific settings and actions (all non-login shells, i.e. sub-shells and shell scripts, in particular cron scripts)   
+`~/.bashrc`		user-specific settings and actions (all non-login shells, i.e. sub-shells and shell scripts, in particular cron scripts)    
+```bash
+#in ~/.bash_profile
+if [ -f ~/.bashrc]; then
+   source ~/.bashrc
+fi
+```
 `~/.xsession`		user-specific settings and actions (executed once on start of X session)   
 `~/.bash_logout`		user-specific clean-up actions (executed on termination of login shells)
 
