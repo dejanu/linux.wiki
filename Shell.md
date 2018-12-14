@@ -117,5 +117,37 @@ In order to make the variable persistent add `export PATH=$PATH:/place/with/the/
 - when STICKY BIT is set to on the owner of the directory, and the owner of a file can remove files within said directory, for example `/tmp` directory
 - set Sticky Bit , `#chmod +t path_to_dir` or `#chmod 155 path_to_dir` - t refers to when the execute permissions are on `drwxrwxrwt  2   sys   sys   512   Jan 26 11:02  /var/tmp`
 
+***
+### File-system
 
+- A file is basically a link to a **inode** (data structure that is an entry in inode table and contains metadata)
+- A **hard link** then just creates another file with a link to the same underlying inode.
+- A **symbolic link** is a link to another name in the file system aka shortcut 
 
+```bash
+%create hard link
+ln file hard_link_file
+```  
+file and hard_link_file have the same inode number `ls -li` to verify
+
+```bash
+%create soft link
+ln file soft_link file
+```
+file and soft_link_file have different inode number
+
+- for the hardlink if the original file is delete there is no problem but for softlink if the original file is deleted then we will have the error No such file or dir  
+
+Soft links may be used to shorten long path names, i.e.:
+
+`ln -s /long/folder/name/on/long/path/file.txt /short/file.txt`
+Changes made to /short/file.txt will be applied on the original file.
+
+Hard links may be used to move around big files:
+
+`$ ls -lh /myapp/dev/`
+`total 10G`
+`-rw-r--r-- 2 root root 10G May 22 12:09 application.bin`
+`ln /myapp/dev/application.bin /myapp/prd/application.bin`
+
+Instant copy to different folder, and original file (on /myapp/dev) may be moved or deleted, without touching the file on /myapp/pr
