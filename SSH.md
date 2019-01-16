@@ -39,7 +39,7 @@ On the client side run `ssh-keygen` it will result `~/.ssh/id_rsa (private key)`
 On the server side the **public key** goes on the server in the file `.ssh/authorized_keys`   
 * SSH clients store host keys for hosts they have ever connected to. These stored host _public keys_ are called known host keys, and the collection is often called **known_hosts** in `~/.ssh/` directory.  
 
-
+https://www.digitalocean.com/community/tutorials/how-to-configure-custom-connection-options-for-your-ssh-client
 
 
 
