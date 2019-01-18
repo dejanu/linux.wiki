@@ -25,7 +25,7 @@ SSH Login:
 
 * Public key based:
 
-To authenticate using SSH keys, a user must have an SSH key pair (Public and Private key). On the remote server, the list of **public keys** is maintained (usually) in the `~/.ssh/authorized_keys` . When the client connects to the remote server using the public key, the server checks for it and sends an encrypted message which can only be decrypted with the associated private key at the client side.  
+To authenticate using SSH keys, a user must have an SSH key pair (Public and Private key). On the remote server, the list of **public keys** is maintained (usually) in the `~/.ssh/authorized_keys` . When the client connects to the remote server using the PRIVATE KEY `ssh -v -i ~/.ssh/id_rsa server`
 
 https://kb.sos-berlin.com/display/PKB/Authentication+methods+for+SSH
 
