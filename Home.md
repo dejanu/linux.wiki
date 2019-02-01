@@ -1,9 +1,21 @@
 _CURL specify multiple url in the same command vs WGET when you want to download files_  
+```
+-i include headers
+
+-I = -X HEAD, but might not be implemented
+-s silent
+-v verbose
+-o output
+ 
+-H set header
+-X set http verb
+-d set data (body)
+```
 
 
 **GET:**
 
-with JSON:
+with JSON header:
 
 `curl -i -H "Accept: application/json" -H "Content-Type: application/json" http://hostname/resource`    
 
@@ -24,9 +36,12 @@ For file upload:
 
 RESTful HTTP Post:
 
-`curl -X POST -d @filename http://hostname/resource`
+`curl -X POST -d @filename http://hostname/resource`  
+`curl -i -X POST -H "Content-Type: application/json" -d '{"name":"your_parameter"}' 127.0.0.1:5000/data/name`
 
-   
+**PUT**
+
+curl -i -X PUT httpbin.org/put -H "Content-type:application/json" -d '{"hello":"world"}'
 For logging into a site (auth):
 
 `curl -d "username=admin&password=admin&submit=Login" --dump-header headers http://localhost/Login`  
