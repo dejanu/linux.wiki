@@ -3,8 +3,9 @@
 
 ![Shell types: Login/Non-Login Interactive/Non-Interactive](http://www.mehnle.net/software/bash-startup-diagram.png)   
 
-
-`/etc/profile`		system-wide settings and actions (login shells only, used for any shell korn, bash, zshell)  
+`/etc/environment` - This file is specifically meant for system-wide environment variable settings.
+`/etc/profile`		system-wide settings and actions (login shells only, used for any shell korn, bash, zshell),
+as well as by the DisplayManager when the desktop session loads. Proxy configuration can be found here. 
 `~/.bash_profile`	user-specific settings and actions (login shells only)  
 `~/.bashrc`		user-specific settings and actions (all non-login shells, i.e. sub-shells and shell scripts, in particular cron scripts)    
 ```bash
