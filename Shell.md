@@ -123,7 +123,7 @@ In order to make the variable persistent add `export PATH=$PATH:/place/with/the/
 
 - A file is basically a link to a **inode** (data structure that is an entry in inode table and contains metadata)
 - A **hard link** then just creates another file with a link to the same underlying inode.
-- A **symbolic link** is a link to another name in the file system aka shortcut 
+- A **symbolic link** is a link to another name in the file system (basically is a link to a hard link) 
 
 ```bash
 %create hard link
@@ -132,8 +132,8 @@ ln file hard_link_file
 file and hard_link_file have the same inode number `ls -li` to verify
 
 ```bash
-%create soft link
-ln file soft_link file
+%create soft link aka symbolic link
+ln -s file soft_link file
 ```
 file and soft_link_file have different inode number
 
@@ -151,4 +151,6 @@ Hard links may be used to move around big files:
 `-rw-r--r-- 2 root root 10G May 22 12:09 application.bin`
 `ln /myapp/dev/application.bin /myapp/prd/application.bin`
 
-Instant copy to different folder, and original file (on /myapp/dev) may be moved or deleted, without touching the file on /myapp/pr
+Instant copy to different folder, and original file (on /myapp/dev) may be moved or deleted, without touching the file on /myapp/pr  
+
+symbolic link ---> hard link ---> Inode (data structure that describes a file system object file or dir) ---> DataBlob
