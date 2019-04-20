@@ -42,5 +42,11 @@ On the server side the **public key** goes on the server in the file `.ssh/autho
 https://www.digitalocean.com/community/tutorials/how-to-configure-custom-connection-options-for-your-ssh-client
 
 
+***
+1. First time client connects to a server a key fingerprint (identity of the server) which will be added into ` ~/.ssh/known_hosts`  
+` ECDSA key fingerprint is SHA256: 09asdd9dsfd09d1`  
+
+2. From the server perspective the admin can control the sshd server (`/etc/ssh/sshd_config`) and configure ssh ports, allowing root login etc
+
 
 
