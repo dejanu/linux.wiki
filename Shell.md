@@ -1,7 +1,7 @@
   
 
 
-![Shell types: Login/Non-Login Interactive/Non-Interactive](http://www.mehnle.net/software/bash-startup-diagram.png)   
+![Bash startup diagram](https://f-o.org.uk/2018/bash-config-flow-diagram.svg)   
 
 `/etc/environment` - This file is specifically meant for system-wide environment variable settings.
 `/etc/profile`		system-wide settings and actions (login shells only, used for any shell korn, bash, zshell),
