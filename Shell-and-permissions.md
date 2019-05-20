@@ -91,10 +91,10 @@ In order to make the variable persistent add `export PATH=$PATH:/place/with/the/
 
 - the umask is read from right to left and trailing zeros are ignored:   
 ```bash
-**0**755  —- None of the special bits set
-**1**755  —- Sticky bit set
-**2**755  —- SGID bit set
-**4**755  —- SUID bit set
+0755  —- None of the special bits set
+1755  —- Sticky bit set
+2755  —- SGID bit set
+4755  —- SUID bit set
 ```
 - the ownership of files and directories is based on the default `uid` and `gid` so the process is launched with the corresponding privileges, so  providing elevated privileges temporarily during execution is achieved with SUID or SGID    
  
