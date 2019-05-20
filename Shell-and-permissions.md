@@ -73,10 +73,21 @@ In order to make the variable persistent add `export PATH=$PATH:/place/with/the/
 
 
 ***
-### Files stickybit/user/group/other     
+### Permissions    
 
 - the *default permissions*  when a **file** is created are *666* `rw- rw- rw-` and for a **directory** *default permissions* are 777 `rwx rwx rwx` but most of the systems overwrite this at boot time with the program **umask** (0002 or 0022).    
 !!! The final permission of a file is the result of a logical AND operation between the negation of the umask and the default permission .
+
+
+
+
+|  PERMISSION | FILES  | DIRS   |   |   |
+|:-:|:-:|:-:|:-:|:-:|
+|  Set USER ID |  Run executable  as owner | -  |   |   |
+|  Set Group ID |  Run executable as group owner | Inherits group ownership to all newly created items  |   |   |
+|  Sticky Bit |  - |  Delete files only if owner or owner of the parent directory |   |   |
+
+
 
 - the umask is read from right to left and trailing zeros are ignored:   
 ```bash
