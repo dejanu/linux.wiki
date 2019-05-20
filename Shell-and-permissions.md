@@ -91,18 +91,23 @@ In order to make the variable persistent add `export PATH=$PATH:/place/with/the/
 
 - the umask is read from right to left and trailing zeros are ignored:   
 ```bash
-0755  —- None of the special bits set
-1755  —- Sticky bit set
-2755  —- SGID bit set
-4755  —- SUID bit set
+(0)755  —- None of the special bits set
+(1)755  —- Sticky bit set
+(2)755  —- SGID bit set
+(4)755  —- SUID bit set
 ```
 - the ownership of files and directories is based on the default `uid` and `gid` so the process is launched with the corresponding privileges, so  providing elevated privileges temporarily during execution is achieved with SUID or SGID    
  
 - when `setuid` bit is on, the file/process it's **not** run with the privileges of the user who launched it , but with the privileges of the file owner instead e.g `/usr/bin/passwd` cmd (which alters the content of `/etc/shadow`). E.g:  
-  
- 
 - The setuid permission displayed as an “s” in the owner’s execute field.`-rwsr-xr-x /bin/passwd` 
-- set SUID `#chmod 4555 path_to_file` or `#chmod u+s path_to_file`
+- Set SUID `#chmod 4555 ~/path_to_file` or `#chmod u+s path_to_file`
+
+
+
+
+
+
+
 ```bash
 
 -rwsr-xr-x 1 root root 34904 Mar 12  2014 /bin/su
