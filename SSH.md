@@ -48,5 +48,26 @@ https://www.digitalocean.com/community/tutorials/how-to-configure-custom-connect
 
 2. From the server perspective the admin can control the sshd server (`/etc/ssh/sshd_config`) and configure ssh ports, allowing root login etc
 
+***
+### ~/.ssh/config  
+
+- file used to configure the ssh on host  
+
+```bash
+# config used to ssh using a jump-server, usage: $ssh nfea21
+
+Host clrv90.jumpserver.net 
+                User us81jt
+                Hostname 10.44.38.218
+                IdentitiesOnly yes
+                IdentityFile /home/user/.ssh/user
+
+Host nfea21
+                User stdby08
+                Hostname lrv160bx.europe.intranet
+                ProxyCommand ssh -q -W %h:%p clrv90.jumpserver.net
+```
+
+
 
 
