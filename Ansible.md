@@ -9,7 +9,7 @@ target1 ansible_host=192.168.0.59 ansible_user=user_name ansible_ssh_pass=user_p
 
 ```
 
-* Ping a target using ping module : `ansible target1 -m ping -i hosts -l target1`
+* Ping a target using ping module, -v for verbose : `ansible target1 -v -m ping -i hosts -l target1`
 
 * Create file on target using file module within a playbook:`ansible playbook -i hosts play_name.yml -e file_state=touch`  and passed the {{file_state}} variale from command line 
 
@@ -28,6 +28,12 @@ target1 ansible_host=192.168.0.59 ansible_user=user_name ansible_ssh_pass=user_p
       tags:
         - create-file
 ```
+* Select play from playbook using tags:`ansible playbook -i hosts play_name.yml --tags create-file -e file_state=touch`  
+! Also we can use `--skip-tags` flag   
 
 
+### Test/verify/lint playbooks
 
+1) Dry Run using check module: `ansible-playbook foo.yml --check` or just syntax check it `ansible-module foo.yml --syntax-check`
+
+2) Linter: ansible molecule to test your ansible roles: `pip install molecule`
