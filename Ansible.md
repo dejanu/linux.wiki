@@ -49,9 +49,27 @@ target_file = /tmp/target_file
       state: absent
 ```
 
+***
 
 ### Test/verify/lint playbooks
 
 1) Dry Run using check module: `ansible-playbook foo.yml --check` or just syntax check it `ansible-module foo.yml --syntax-check`
 
-2) Linter: ansible molecule to test your ansible roles: `pip install molecule`
+2) Linter: ansible molecule to test your ansible roles: `pip install molecule`  
+
+***
+
+### Run Root
+
+* Simplest way to run tasks as root is using the flag '-K' or'--ask-become-pass` e.g.: `ansible-playbook -i hosts install_jenkins.yml --ask-become-pass`  
+
+* Configure the remote user that ansible uses, mainly this means `visudo` of `/etc/sudoers`, and add 
+```
+# Allow osboxes_user to run any commands anywhere
+ osboxes_user ALL=(ALL:ALL) ALL
+
+#Same thing without a password
+%wheel ALL=(ALL) NOPASSWD: ALL
+```
+Also add the user to wheel group `$ usermod -aG wheel USERNAME`
+
