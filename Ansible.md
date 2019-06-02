@@ -17,14 +17,16 @@ target1 ansible_host=192.168.0.59 ansible_user=user_name ansible_ssh_pass=user_p
 ```bash
 -
   name: Play1
-  hosts: targets
+  hosts: all
   tasks:
     - name: Display resolv.conf contents
       command: cat resolv.conf chdir=/etc
-    - name: create a file on remote machine
+    - name: Create a file on remote machine
       file:
         dest: /tmp/myfile
         state: '{{file_state}}'
+      tags:
+        - create-file
 ```
 
 
