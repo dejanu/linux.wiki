@@ -7,6 +7,12 @@ control ansible_host=hostname ansible_connection=ssh ansible_user=user_name ansi
 [targets]
 target1 ansible_host=192.168.0.59 ansible_user=user_name ansible_ssh_pass=user_password
 
+#variable
+[web:vars]
+all_file = /tmp/direct_file
+
+[targets:vars]
+target_file = /tmp/target_file
 ```
 
 * Ping a target using ping module, -v for verbose : `ansible target1 -v -m ping -i hosts -l target1`
