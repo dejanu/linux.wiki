@@ -7,7 +7,7 @@ control ansible_host=hostname ansible_connection=ssh ansible_user=user_name ansi
 [targets]
 target1 ansible_host=192.168.0.59 ansible_user=user_name ansible_ssh_pass=user_password
 
-#variable
+#variables
 [web:vars]
 all_file = /tmp/direct_file
 
@@ -17,7 +17,7 @@ target_file = /tmp/target_file
 
 * Ping a target using ping module, -v for verbose : `ansible target1 -v -m ping -i hosts -l target1`
 
-* Create file on target using file module within a playbook:`ansible playbook -i hosts play_name.yml -e file_state=touch`  and passed the {{file_state}} variale from command line 
+* Create file on target using file module within a playbook:`ansible playbook -i hosts play_name.yml -e file_state=touch`  and passed the {{file_state}} variable from command line 
 
 **play_name.yml**
 ```bash
@@ -35,7 +35,19 @@ target_file = /tmp/target_file
         - create-file
 ```
 * Select play from playbook using tags:`ansible playbook -i hosts play_name.yml --tags create-file -e file_state=touch`  
-! Also we can use `--skip-tags` flag   
+! Also we can use `--skip-tags` flag     
+
+* Playbook which uses variables from inventory to delete file from target:
+**play_name.yml**
+```bash
+---
+- hosts: target1
+  tasks:
+  - name: create a file via ssh
+    file:
+      dest: '{{target_file}}'
+      state: absent
+```
 
 
 ### Test/verify/lint playbooks
