@@ -57,6 +57,7 @@ target_file = /tmp/target_file
 
 2) Linter: ansible molecule to test your ansible roles: `pip install molecule`  
 
+3) List playbook tags: `ansible-playbook --list-tags playbook.yml`
 ***
 
 ### Run Root
