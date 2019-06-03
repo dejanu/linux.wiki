@@ -10,8 +10,8 @@ $ Execute this on the ubuntu terminal prompt
 ```
 
 * Replace the following placeholders:
-    * **[CORPORATE KEY]** Your ING corporate key in lower-case (like `ab34ef`)
-    * **[UBUNTU PASSWORD]** The password of your Ubuntu user you created (with the same username as **[CORPORATE KEY]**)  
+    * **[KEY]** Your I in lower-case (like `ab34ef`)
+    * **[UBUNTU PASSWORD]** The password of your Ubuntu user you created (with the same usernam)  
 
 ## Install Virtual Box
 Install Virtual Box and extensions (this is based on version 5.1.22 r115126 (Qt5.6.2)
@@ -20,7 +20,7 @@ Install Virtual Box and extensions (this is based on version 5.1.22 r115126 (Qt5
 
 There are two options:
 - Use `Xubuntu` (**preferred**); this installs a 'lighter' window manager, for better performance
-- Use `Ubuntu` (**legacy**); this is the OS that has been used from the start of ingdevcontainer
+- Use `Ubuntu` (**legacy**); this is the OS that has been used from the start of devcontainer
 
 #### Xubuntu (preferred)
 Download Xubuntu (this is based on xubuntu-16.04.3-desktop-amd64)
@@ -80,14 +80,12 @@ Download Ubuntu (this is based on Ubuntu 16.04.2 LTS - ubuntu-16.04.3-desktop-am
 - Click 'Install Now'
 - Click 'Continue'
 
-- Select 'Netherlands Time'
-- Click 'Continue'
-- Click 'Continue'
+
 
 - Enter:
     Your name: <Full Name>
     Your computer name: `devbox`
-    Pick a username: **[CORPORATE KEY]**
+    Pick a username: **[KEY]**
     Choose a password (this will be your **[UBUNTU PASSWORD]**) / Confirm your password: ...
 - Click 'Continue'
 
@@ -255,4 +253,3 @@ vboxsf
 ```
 >>>
 
-[Now configure the ing dev container](configure-ing-dev-container.md)
