@@ -56,7 +56,7 @@ https://www.digitalocean.com/community/tutorials/how-to-configure-custom-connect
 ```bash
 # config used to ssh using a jump-server, usage: $ssh nfea21
 
-Host clrv90.jumpserver.net 
+Host jumpserver.net 
                 User us81jt
                 Hostname 10.44.38.218
                 IdentitiesOnly yes
@@ -64,10 +64,15 @@ Host clrv90.jumpserver.net
 
 Host nfea21
                 User stdby08
-                Hostname lrv160bx.europe.intranet
-                ProxyCommand ssh -q -W %h:%p clrv90.jumpserver.net
+                Hostname server.domain.intranet
+                ProxyCommand ssh -q -W %h:%p jumpserver.net
 ```
 
+***
+
+**ssh: Could not resolve hostname target1: Name or service not found** 
+- add in `/etc/hosts/` the entry `192.168.0.59 target1` for static lookup method for resolution, `/etc/hosts/` overrides all nameservers by mapping urls/shortnames to IPs, meanwhile `etc/resolv.conf` lists nameservers that are used by your host for DNS resolution. If you are using DHCP, `etc/resolv.conf` is automatically populated with DNS record issued by DHCP server
 
 
 
+ 
