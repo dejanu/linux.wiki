@@ -67,7 +67,10 @@ Host nfea21
                 Hostname server.domain.intranet
                 ProxyCommand ssh -q -W %h:%p jumpserver.net
 ```
+***
+Proxy command through jumpserver:
 
+` ssh -q -J user@jumpserver user@remoteserver "curl http://localhost/health"`
 ***
 
 **ssh: Could not resolve hostname target1: Name or service not found** 
