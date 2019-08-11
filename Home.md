@@ -36,7 +36,12 @@ For file upload:
 RESTful HTTP Post:
 
 `curl -X POST -d @filename http://hostname/resource`  
-`curl -i -X POST -H "Content-Type: application/json" -d '{"name":"your_parameter"}' 127.0.0.1:5000/data/name`
+`curl -i -X POST -H "Content-Type: application/json" -d '{"name":"your_parameter"}' 127.0.0.1:5000/data/name` . 
+
+curl sends POST requests with the default content type of `application/x-www-form-urlencoded`. If you want to send a json request, you will have to specify the correct content type header:
+
+`curl -vX POST http://server/api/v1/places.json -d @testplace.json \
+--header "Content-Type: application/json"` . 
 
 **PUT**
 
