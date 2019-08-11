@@ -1,7 +1,6 @@
 _CURL specify multiple url in the same command vs WGET when you want to download files_  
 ```
 -i include headers
-
 -I = -X HEAD, but might not be implemented
 -s silent
 -v verbose
@@ -11,9 +10,10 @@ _CURL specify multiple url in the same command vs WGET when you want to download
 -X set http verb
 -d set data (body)
 ```
+**BASIC auth**
+`curl http://name:passwd@machine.domain/full/path/to/file` or specify user and password separately like in `curl -u name:passwd http://machine.domain/full/path/to/file`
 
-
-**GET:**
+**GET request and specify headers**
 
 with JSON header:
 
@@ -25,8 +25,7 @@ with XML:
 
 **POST:**
 
-For posting data:
-
+Request parameters:
 `curl --data "param1=value1&param2=value2" http://hostname/resource`      
 
 
