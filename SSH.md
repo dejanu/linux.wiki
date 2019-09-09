@@ -71,6 +71,9 @@ Host nfea21
 Proxy command through jumpserver:
 
 ` ssh -q -J user@jumpserver user@remoteserver "curl http://localhost/health"`
+
+Prevent timeout:
+`ssh -o ServerAliveInterval=10 user@host`
 ***
 
 **ssh: Could not resolve hostname target1: Name or service not found** 
