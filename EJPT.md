@@ -1,0 +1,38 @@
+1. Sniffing:
+
+TCP (uses 3way handshake connection, but before the server must bind and listen to an open port): SYN, SYN+ACK, ACK.  
+
+TCP full scan = SYN, SYN-ACK, ACK . 
+TCP half scan = SYN, SYN-ACK .
+
+
+2. Find secret server:
+
+Add routes manually in order to reach different networks. Interface **tap0** is a virtual interface created by OpenVPN
+
+```bash
+# show/manipulate IP routing table
+$ route -n 
+
+# add entry in order to reach 192.168.222.199 : ip route add <IP>/<MASK> via <GW> dev <eth0>
+$ ip route add 192.169.222.0/24 via 10.175.34.1
+``` 
+
+4. Burp suite - asses web applications security
+
+! Prerequisites: configure the web browser to use burp proxy (default port **8080**) . 
+
+Find hidden resources in a web application (e.g. robots.txt) aka **web-fuzzing** uaing Burp Intruder  tool that
+allows you to send numerous similar HTTP requests to the application. 
+
+  * Target -> Scope -> Add URL
+  * Proxy -> Intercept -> Make sure that "Intercept is on" 
+  * Proxy -> Options -> Running 127.0.0.1:8080 (check if Burp proxy is active and running)
+  * Proxy -> HTTP History and select a request without any params (RIGHT CLICK and send to Intruder)
+  * Intruder -> Positions -> Select what you want to parametrise from the HTTP request §§
+  * Intruder -> Payload -> Load robots.txt
+
+
+
+
+
