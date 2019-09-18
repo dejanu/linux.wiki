@@ -58,6 +58,7 @@ $ nmap -sT -p80-100 <IP>
 
 # view service on a port aka banner grabbing
 $ nmap -sS -sV -p 80 <IP>
+$ nmap -sT -sV -A -O -v -p 1–65535 192.168.1.17
 
 ```
 
