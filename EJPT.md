@@ -56,6 +56,9 @@ $ nmap -sT -O <IP>/<MASK>
 $ nmap -sT -p80 <IP>
 $ nmap -sT -p80-100 <IP>
 
+# view service on a port aka banner grabbing
+$ nmap -sS -sV -p 80 <IP>
+
 ```
 
 
