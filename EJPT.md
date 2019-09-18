@@ -32,7 +32,30 @@ allows you to send numerous similar HTTP requests to the application.
   * Intruder -> Positions -> Select what you want to parametrise from the HTTP request §§
   * Intruder -> Payload -> Load robots.txt
 
+5. OS Fingerprinting and Port scanning 👍 
+
+nmap -sS (silent scan doesn't complete the TCP) vs nmap -sT ( full TCP connection with 3way handshake)
 
 
+```bash
+# find target IP
+$ netdiscover -r <IP>/<MASK>
+
+# host discover using Ping Scan - disable port scan
+$ nmap -sn <IP>/<MASK>
+$ nmap -sn 10.0.2.0-255
+
+# host discover using List Scan - simply list targets to scan
+$ nmap -sL <IP>
+
+# full TCP connect scan and OS detection
+$ nmap -sT -O <IP> 
+$ nmap -sT -O <IP>/<MASK> 
+
+# state of port (open or closed)
+$ nmap -sT -p80 <IP>
+$ nmap -sT -p80-100 <IP>
+
+```
 
 
