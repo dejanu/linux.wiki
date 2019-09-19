@@ -60,7 +60,7 @@ $ nmap -sT -O <IP>/<MASK>
 $ nmap -sT -p80 <IP>
 $ nmap -sT -p80-100 <IP>
 
-# view service on a port aka banner grabbing
+# view service on a port aka banner grabbing and check the services running on machines
 $ nmap -sS -sV -p 80 <IP>
 $ nmap -sT -sV -A -O -v -p 1–65535 192.168.1.17
 
