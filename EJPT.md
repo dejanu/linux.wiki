@@ -41,6 +41,10 @@ nmap -sS (silent scan doesn't complete the TCP) vs nmap -sT ( full TCP connectio
 # find target IP
 $ netdiscover -r <IP>/<MASK>
 
+#all
+nmap -A <IP>/<MASK>
+
+
 # host discover using Ping Scan - disable port scan
 $ nmap -sn <IP>/<MASK>
 $ nmap -sN 10.0.2.0-255
