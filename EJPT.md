@@ -43,7 +43,7 @@ $ netdiscover -r <IP>/<MASK>
 
 # host discover using Ping Scan - disable port scan
 $ nmap -sn <IP>/<MASK>
-$ nmap -sn 10.0.2.0-255
+$ nmap -sN 10.0.2.0-255
 
 # host discover using List Scan - simply list targets to scan
 $ nmap -sL <IP>
