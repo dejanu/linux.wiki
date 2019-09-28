@@ -3,8 +3,19 @@
 TCP (uses 3way handshake connection, but before the server must bind and listen to an open port): SYN, SYN+ACK, ACK.  
 
 TCP full scan = SYN, SYN-ACK, ACK    
-TCP half scan = SYN, SYN-ACK   
+TCP half scan = SYN, SYN-ACK    
 
+
+_fping_ vs  _nmap_:
+
+```bash
+#ping sweep : uses ICMP packets by sending echo Request and receiving echo Reply just to test if the Host is up
+fping -a -g 10.54.3.0/24 2>/dev/null
+```
+```bash
+#Ping Scan - disable port scan
+nmap -sn 192.168.1.0/24
+```
 
 2. Find secret server:
 
