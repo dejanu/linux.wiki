@@ -2,8 +2,8 @@
 
 TCP (uses 3way handshake connection, but before the server must bind and listen to an open port): SYN, SYN+ACK, ACK.  
 
-TCP full scan = SYN, SYN-ACK, ACK . 
-TCP half scan = SYN, SYN-ACK .
+TCP full scan = SYN, SYN-ACK, ACK    
+TCP half scan = SYN, SYN-ACK   
 
 
 2. Find secret server:
@@ -22,7 +22,7 @@ $ ip route add 192.169.222.0/24 via 10.175.34.1
 
 ! Prerequisites: configure the web browser to use burp proxy (default port **8080**) . 
 
-Find hidden resources in a web application (e.g. robots.txt) aka **web-fuzzing** uaing Burp Intruder  tool that
+Find hidden resources in a web application (e.g. robots.txt) aka **web-fuzzing** using Burp Intruder  tool that
 allows you to send numerous similar HTTP requests to the application. 
 
   * Target -> Scope -> Add URL
