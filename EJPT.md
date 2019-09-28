@@ -15,7 +15,9 @@ fping -a -g 10.54.3.0/24 2>/dev/null
 ```bash
 #Ping Scan - disable port scan
 nmap -sn 192.168.1.0/24
-```
+``` 
+
+!!! Usually the hosts on a network are configured not to respond to ICMP PING Request (used by fping) on the other side nmap -sn marks a host as being up if the host responds with the MAC address to an ARP request, so nmap will report multiple host in opposition to fping which after the arp Request send also a ICMP echo request.
 
 2. Find secret server:
 
@@ -45,8 +47,11 @@ allows you to send numerous similar HTTP requests to the application.
 
 5. OS Fingerprinting and Port scanning 👍 
 
-nmap -sS (silent scan doesn't complete the TCP) vs nmap -sT ( full TCP connection with 3way handshake)
+nmap -sS (silent scan doesn't complete the TCP) vs nmap -sT ( full TCP connection with 3way handshake) .
 
+!! A -sT scan gets recorded in the application logs of the target  
+
+A representative nmap scam : `nmap -A -T4 192.168.1.0/24`
 
 ```bash
 # find target IP
