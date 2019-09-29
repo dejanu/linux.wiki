@@ -89,10 +89,11 @@ Hydra - parallelised  **network/authentication/login cracker**, it supports Cisc
 Hydra is based on modules, each module being specific to a certain protocol.
 
 Seclists source: https://github.com/danielmiessler/SecLists . To get more information about a certain module/protocol:  
-`hydra -U rdp/ssh`
+`hydra -U rdp/ssh` or check supported services: `hydra -h | grep -i supported` . 
+
 
 ``bash
 #install password lists /usr/share/seclists/Passwords
 apt-get install seclists
 apt -y install seclists 
-
+```
