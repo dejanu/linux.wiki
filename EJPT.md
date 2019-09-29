@@ -82,4 +82,17 @@ $ nmap -sT -sV -A -O -v -p 1–65535 192.168.1.17
 
 ```
 
+6. Network attacks:
+
+Hydra - parallelised  **network/authentication/login cracker**, it supports Cisco auth, Cisco enable, CVS, FTP, HTTP(S)-FORM-GET, HTTP(S)-FORM-POST, HTTP(S)-GET, HTTP(S)-HEAD, HTTP-Proxy, ICQ, IMAP, IRC, LDAP, MS-SQL, MySQL, NNTP, Oracle Listener, Oracle SID, PC-Anywhere, PC-NFS, POP3, PostgreSQL, RDP, Rexec, Rlogin, Rsh, SIP, SMB(NT), SMTP, SMTP Enum, SNMP v1+v2+v3, SOCKS5, SSH (v1 and v2), SSHKEY, Subversion, Teamspeak (TS2), Telnet, VMware-Auth, VNC and XMPP.    
+
+Hydra is based on modules, each module being specific to a certain protocol.
+
+Seclists source: https://github.com/danielmiessler/SecLists . To get more information about a certain module/protocol:  
+`hydra -U rdp/ssh`
+
+``bash
+#install password lists /usr/share/seclists/Passwords
+apt-get install seclists
+apt -y install seclists 
 
