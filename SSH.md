@@ -77,7 +77,19 @@ Prevent timeout:
 ***
 
 **ssh: Could not resolve hostname target1: Name or service not found** 
-- add in `/etc/hosts/` the entry `192.168.0.59 target1` for static lookup method for resolution, `/etc/hosts/` overrides all nameservers by mapping urls/shortnames to IPs, meanwhile `etc/resolv.conf` lists nameservers that are used by your host for DNS resolution. If you are using DHCP, `etc/resolv.conf` is automatically populated with DNS record issued by DHCP server
+- add in `/etc/hosts/` the entry `192.168.0.59 target1` for static lookup method for resolution, `/etc/hosts/` overrides all nameservers by mapping urls/shortnames to IPs, meanwhile `etc/resolv.conf` lists nameservers that are used by your host for DNS resolution. If you are using DHCP, `etc/resolv.conf` is automatically populated with DNS record issued by DHCP server.  
+
+
+**Check all available keys on your host**:
+`for key in ~/.ssh/id_*; do ssh-keygen -l -f "${key}"; done | uniq`    
+
+**SSH Keys algorithms**
+- DSA (unsupported since OpenSSH 7)  
+- RSA (if the key has 1024-bit length or less it's considered unsafe)  
+- ECDSA (ok: machine generates random number that will be used to create a signature)
+- Ed25519 (ok)  
+
+
 
 
 
