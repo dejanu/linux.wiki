@@ -23,7 +23,9 @@ Generate a set of secret keys to be used for encryption and decryption
 SSH Login:
 * Password based:
 
-* Public key based:
+* Public key based: 
+
+! Only `rw` permissions for private key `chmod 600 private_key`
 
 To authenticate using SSH keys, a user must have an SSH key pair (Public and Private key). On the remote server, the list of **public keys** is maintained (usually) in the `~/.ssh/authorized_keys` . When the client connects to the remote server using the PRIVATE KEY `ssh -v -i ~/.ssh/id_rsa user@server.nixcraft.com`
 
