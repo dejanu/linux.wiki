@@ -157,5 +157,11 @@ For sending data with POST and PUT requests, these are common `curl` options:
 4.  OpenSSH server reads a configuration file when it is started. Usually this file is /etc/ssh/sshd_config:   
 `PermitRootLogin yes`
 ***
+**WGET**
 
+```vim ~/.wgetrc
+header = user-agent: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_14_6) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/78.0.3904.108 Safari/537.36
+header = accept: text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,image/apng,*/*;q=0.8,application/signed-exchange;v=b3
+```
+* Use link for file : `$ wget -O wgetresponse -i wgetlink`
 ***
