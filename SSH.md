@@ -53,10 +53,10 @@ https://www.digitalocean.com/community/tutorials/how-to-configure-custom-connect
 ***
 ### ~/.ssh/config  
 
-- file used to configure the ssh on host  
+- file used to configure the ssh on host to create aliases and   
 
 ```bash
-# config used to ssh using a jump-server, usage: $ssh nfea21
+# config used to ssh using a jump-server, usage: `$ssh nfea21`
 
 Host jumpserver.net 
                 User us81jt
@@ -70,11 +70,17 @@ Host nfea21
                 ProxyCommand ssh -q -W %h:%p jumpserver.net
 ```
 ***
-Proxy command through jumpserver:
+* Proxy command through jumpserver:
 
-` ssh -q -J user@jumpserver user@remoteserver "curl http://localhost/health"`
+`$ ssh -q -J user@jumpserver user@remoteserver "curl http://localhost/health"` . 
 
-Prevent timeout:
+In order to use -J flag, be sure tho have the version of  OpenSSH 7.3p1 or later, otherwise you will get "unknown option – J".
+
+* Connect directly on the destination server passing through jumpserver:
+
+`#ssh -o ProxyCommand="ssh -i ~/.ssh/private_key -W %h:%p jumpserver" destinationserver` . 
+
+* Prevent timeout:
 `ssh -o ServerAliveInterval=10 user@host`
 ***
 
