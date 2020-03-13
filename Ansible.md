@@ -5,9 +5,11 @@
 
 ### Ad-hoc commands
 
-* Can be used to reboot servers, copy files, manage packages and users etc
+* Can be used to reboot servers, copy files, manage packages and users etc: `ansible <HOST_GROUP> -m <MODULE> -a "ARGUMENTS"`
 
 Create an inventory/host file:
+
+
 
 ```
 ### host
@@ -25,8 +27,16 @@ all_file = /tmp/direct_file
 target_file = /tmp/target_file
 ```
 
-* Ping `target1` machine using `ping` module, -v for verbose : `ansible target1 -v -m ping -i ~/host `;
+* Ping `target1` machine using `ping` module, -v for verbose : `ansible target1 -v -m ping -i ~/host `
 * Execute ad-hoc command using `command` module, -a for arguments: `ansible target1 -m command -a "who" -i ~/host` 
+* Copy  file `.gitconfig' using `copy` module,: `ansible target1 -m copy -a "src=~/.gitconfig dest=~/.gitconfig" -i ~/host`
+
+
+### Ansible playbook
+
+1. Playbook = Single YAML file that describe the work-flow
+2. Play = set of taks to be run on hosts
+3. Task = action to be performed on host (execute a command,a module, run a script, install a package, restart the server) aka module
 
 * Create file on target using file module within a playbook:`ansible playbook -i ~/host play_name.yml -e file_state=touch`  and passed the {{file_state}} variable from command line 
 
