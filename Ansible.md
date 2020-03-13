@@ -1,4 +1,8 @@
-### Dumb commands
+### 101 Stuff
+
+* Agentless (uses as transport layer Open SSH)
+
+
 **hosts**
 ```bash
 [web] 
