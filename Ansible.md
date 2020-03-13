@@ -62,7 +62,7 @@ target_file = /tmp/target_file
 
 ### Run Root
 
-* Simplest way to run tasks as root is using the flag '-K' or'--ask-become-pass` e.g.: `ansible-playbook -i hosts install_jenkins.yml --ask-become-pass`  
+* Simplest way to run tasks as root is using the flag `-K` or`--ask-become-pass` e.g.: `ansible-playbook -i hosts install_jenkins.yml --ask-become-pass`  
 
 * Configure the remote user that ansible uses, mainly this means `visudo` of `/etc/sudoers`, and add 
 ```
