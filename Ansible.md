@@ -26,7 +26,7 @@ target_file = /tmp/target_file
 ```
 
 * Ping `target1` machine using `ping` module, -v for verbose : `ansible target1 -v -m ping -i ~/host `;
-* Execute ad-hoc command using `command` module, -a for arguments: `ansible target1 -m command -a "who" -i ~/host 
+* Execute ad-hoc command using `command` module, -a for arguments: `ansible target1 -m command -a "who" -i ~/host` 
 
 * Create file on target using file module within a playbook:`ansible playbook -i ~/host play_name.yml -e file_state=touch`  and passed the {{file_state}} variable from command line 
 
