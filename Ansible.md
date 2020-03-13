@@ -3,8 +3,11 @@
 * Agentless (uses as transport layer Open SSH)
 
 
-**hosts**
-```bash
+### Ad-hoc commands
+
+Create an inventory/host file:
+
+```yml
 [web] 
 control ansible_host=hostname ansible_connection=ssh ansible_user=user_name ansible_ssh_pass=user_password
 
