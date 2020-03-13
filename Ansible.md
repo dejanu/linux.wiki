@@ -28,7 +28,7 @@ target_file = /tmp/target_file
 * Execute ad-hoc command using `command` module, -a for arguments: `ansible target1 -m command -a "who" -i ~/host` 
 * Copy  file `.gitconfig` using `copy` module: `ansible target1 -m copy -a "src=/home/user/alex/.gitconfig dest=/tmp/.gitconfig" -i ~/host`
 
-* **flags** : for dry-run `--check` without making any changes e.g: `ansible target1 -m copy -a "src=test_file dest=/bin/test_file" --check -i ~/host`
+* **flags** : for dry-run `--check` without making any changes e.g: `ansible target1 -m copy -a "src=test_file dest=/bin/test_file" --check --diff -i ~/host`, and in order to see the changes used `--diff` flag.
 
 
 ### Ansible playbook
