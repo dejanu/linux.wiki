@@ -5,11 +5,14 @@
 
 ### Ad-hoc commands
 
+* Can be used to reboot servers, copy files, manage packages and users etc
+
 Create an inventory/host file:
 
-```yml
+```
+### host
 [web] 
-control ansible_host=hostname ansible_connection=ssh ansible_user=user_name ansible_ssh_pass=user_password
+controller ansible_host=hostname ansible_connection=ssh ansible_user=user_name ansible_ssh_pass=user_password
 
 [targets]
 target1 ansible_host=192.168.0.59 ansible_user=user_name ansible_ssh_pass=user_password
@@ -22,9 +25,10 @@ all_file = /tmp/direct_file
 target_file = /tmp/target_file
 ```
 
-* Ping a target using ping module, -v for verbose : `ansible target1 -v -m ping -i hosts -l target1`
+* Ping `target1` machine using `ping` module, -v for verbose : `ansible target1 -v -m ping -i ~/host `;
+* Execute ad-hoc command using `command` module, -a for arguments: `ansible target1 -m command -a "who" -i ~/host 
 
-* Create file on target using file module within a playbook:`ansible playbook -i hosts play_name.yml -e file_state=touch`  and passed the {{file_state}} variable from command line 
+* Create file on target using file module within a playbook:`ansible playbook -i ~/host play_name.yml -e file_state=touch`  and passed the {{file_state}} variable from command line 
 
 **play_name.yml**
 ```bash
