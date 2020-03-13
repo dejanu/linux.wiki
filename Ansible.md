@@ -29,7 +29,7 @@ target_file = /tmp/target_file
 
 * Ping `target1` machine using `ping` module, -v for verbose : `ansible target1 -v -m ping -i ~/host `
 * Execute ad-hoc command using `command` module, -a for arguments: `ansible target1 -m command -a "who" -i ~/host` 
-* Copy  file `.gitconfig' using `copy` module,: `ansible target1 -m copy -a "src=/home/user/alex/.gitconfig dest=/tmp/.gitconfig" -i ~/host`
+* Copy  file `.gitconfig` using `copy` module: `ansible target1 -m copy -a "src=/home/user/alex/.gitconfig dest=/tmp/.gitconfig" -i ~/host`
 
 
 ### Ansible playbook
