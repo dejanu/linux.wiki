@@ -37,7 +37,25 @@ target_file = /tmp/target_file
 2. Play = set of taks to be run on hosts
 3. Task = action to be performed on host (execute a command, a module, run a script, install a package, restart the server) aka module
 
-* Create file on target using file module within a playbook:`ansible playbook -i ~/host play_name.yml -e file_state=touch`  and passed the {{file_state}} variable from command line 
+* Copy file to target machine using a simple playbook: `ansible-playbook -i ~/host dej.yml`
+
+e.g of playbook dej.yml
+```yml
+# dej.yml
+- name: Transfer file
+  hosts: jenkins_machine
+  tasks:
+     - name: Transfer the script
+       copy:
+         src: test.py
+         dest: /opt/data/jenkins/build
+         owner: jenkins
+         group: jenkins
+         mode: '0660'
+~                      
+```
+
+* Create file on target using file module within a playbook:`ansible playbook -i ~/host play_name.yml -e file_state=touch`  and passed the `{{file_state}}` variable from command line 
 
 **play_name.yml**
 ```bash
