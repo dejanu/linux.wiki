@@ -1,4 +1,4 @@
-### 101 Stuff
+### 101
 
 * Agentless (uses as transport layer Open SSH)
 
@@ -8,9 +8,6 @@
 * Can be used to reboot servers, copy files, manage packages and users etc: `ansible <HOST_GROUP> -m <MODULE> -a "ARGUMENTS"`
 
 Create an inventory/host file:
-
-
-
 ```
 ### host
 [web] 
@@ -30,6 +27,8 @@ target_file = /tmp/target_file
 * Ping `target1` machine using `ping` module, -v for verbose : `ansible target1 -v -m ping -i ~/host `
 * Execute ad-hoc command using `command` module, -a for arguments: `ansible target1 -m command -a "who" -i ~/host` 
 * Copy  file `.gitconfig` using `copy` module: `ansible target1 -m copy -a "src=/home/user/alex/.gitconfig dest=/tmp/.gitconfig" -i ~/host`
+
+* **flags** : for dry-run `--check` without making any changes e.g: `ansible target1 -m copy -a "src=test_file dest=/bin/test_file" --check -i ~/host`
 
 
 ### Ansible playbook
