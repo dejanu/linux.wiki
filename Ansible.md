@@ -1,7 +1,7 @@
 ### 101
 
 * Agentless (uses as transport layer Open SSH)
-* Configuration (`/etc/ansible/ansible.cfg`) check: `$ansible config list`
+* Configuration (`/etc/ansible/ansible.cfg`) check: `$ansible-config list`
 * Ansible inventory commands: `$ansible-inventory --list` or `$ansible-inventory --graph`
 
 
