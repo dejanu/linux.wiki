@@ -90,7 +90,7 @@ e.g of playbook dej.yml
       dest: '{{target_file}}'
       state: absent
 ```
-## Tags
+**Tags**
 
 * List tags: `anisble-playbook --list-tags playbook.yml`
 * Use tags: `ansible-playbook -l <hostname> -i ~/hosts --tags "selected-tag" -u root playbook.yml` 
@@ -120,7 +120,17 @@ e.g of playbook dej.yml
 ```
 Also add the user to wheel group `$ usermod -aG wheel USERNAME`
 
+### Ansible Vault
 
+* Ansible vault file: variables_encrypted.yml:
+
+```
+#decrypt ansible vault 
+
+ansible-vault view variables_encrypted.yml
+
+ansible-vault decrypt/encrypt variables_encrypted.yml
+```
 ### Cheat sheet
 
 
