@@ -90,6 +90,10 @@ e.g of playbook dej.yml
       dest: '{{target_file}}'
       state: absent
 ```
+##Tags
+
+* List tags: `anisble-playbook --list-tags playbook.yml`
+* Use tags: `ansible-playbook -l <hostname> -i ~/hosts --tags "selected-tag" -u root playbook.yml` 
 
 ***
 
