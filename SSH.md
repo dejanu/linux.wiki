@@ -39,7 +39,8 @@ https://kb.sos-berlin.com/display/PKB/Authentication+methods+for+SSH
 * ssh-keygen - generates RSA key (ask for a file in which will store the **private** key) and the **public key** is stored in a file with the same name, but with **.pub** appended.   
 On the client side run `ssh-keygen` it will result `~/.ssh/id_rsa (private key)` and `/.ssh/id_rsa.pub (public key)`   
 On the server side the **public key** goes on the server in the file `.ssh/authorized_keys`   
-* SSH clients store host keys for hosts they have ever connected to. These stored host _public keys_ are called known host keys, and the collection is often called **known_hosts** in `~/.ssh/` directory.  
+  
+* SSH clients store host keys for hosts they have ever connected to `ssh-keyscan -H github.com >> ~/.ssh/known_hosts` . These stored host _public keys_ are called known host keys, and the collection is often called **known_hosts** in `~/.ssh/` directory.  
 
 https://www.digitalocean.com/community/tutorials/how-to-configure-custom-connection-options-for-your-ssh-client
 
@@ -97,8 +98,10 @@ In order to use -J flag, be sure tho have the version of  OpenSSH 7.3p1 or later
 - ECDSA (ok: machine generates random number that will be used to create a signature)
 - Ed25519 (ok)  
 
+***
 
 
+Starting 2.19.2 Git for Windows comes with `$ ssh -V` OpenSSH v7.9p1 (from 7.7 before), and openssh 7.8 just changed the default `ssh-keygen` format, from a classic OpenSSL PEM 64-chars, to an OPENSSH 70-chars:  
 
-
+`$ ssh-keygen -m PEM -t rsa -P "" -f id_rsa` to generate the old key format
  
