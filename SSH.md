@@ -12,14 +12,13 @@ response: %SSH-5-enabled: SSH 1.99
 (config-line)#transport input ssh  
 (config-line)#transport output ssh
 
- 
-
-***
 
 Which two steps are required before SSH can be enabled on a Cisco router  
 Give the router a host-name and domain name  
 Generate a set of secret keys to be used for encryption and decryption      
- 
+
+***
+###
 SSH Login:
 * Password based:
 
