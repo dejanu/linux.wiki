@@ -41,6 +41,8 @@ target_file = /tmp/target_file
 2. Play = set of taks to be run on hosts
 3. Task = action to be performed on host (execute a command, a module, run a script, install a package, restart the server) aka module
 
+* Run playbook on local host: `ansible-playbook --connection=local play_name.yml`
+
 * Copy file to target machine using a simple playbook: `ansible-playbook -i ~/host dej.yml`
 
 e.g of playbook dej.yml
