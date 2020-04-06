@@ -39,7 +39,7 @@ https://kb.sos-berlin.com/display/PKB/Authentication+methods+for+SSH
 On the client side run `ssh-keygen` it will result `~/.ssh/id_rsa (private key)` and `/.ssh/id_rsa.pub (public key)`   
 On the server side the **public key** goes on the server in the file `.ssh/authorized_keys`   
   
-* SSH clients store host keys for hosts they have ever connected to `ssh-keyscan -H github.com >> ~/.ssh/known_hosts` . These stored host _public keys_ are called known host keys, and the collection is often called **known_hosts** in `~/.ssh/` directory.  
+* SSH clients store host keys for hosts they have ever connected to `ssh-keyscan -H github.com >> ~/.ssh/known_hosts` or a simple `ssh user@host -p port`. These stored host _public keys_ are called known host keys, and the collection is often called **known_hosts** in `~/.ssh/` directory.  
 
 https://www.digitalocean.com/community/tutorials/how-to-configure-custom-connection-options-for-your-ssh-client
 
@@ -49,7 +49,7 @@ https://www.digitalocean.com/community/tutorials/how-to-configure-custom-connect
 ` ECDSA key fingerprint is SHA256: 09asdd9dsfd09d1`  
 
 2. From the server perspective the admin can control the sshd server (`/etc/ssh/sshd_config`) and configure ssh ports, allowing root login etc
-
+`$chmod 600 ~/.ssh/config`
 ***
 ### ~/.ssh/config  
 
