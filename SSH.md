@@ -26,7 +26,13 @@ SSH Login:
 
 ! Only `rw` permissions for private key `chmod 600 private_key`
 
-To authenticate using SSH keys, a user must have an SSH key pair (Public and Private key). On the remote server, the list of **public keys** is maintained (usually) in the `~/.ssh/authorized_keys` . When the client connects to the remote server using the PRIVATE KEY `ssh -v -i ~/.ssh/id_rsa user@server.nixcraft.com`
+To authenticate using SSH keys, a user must have an SSH key pair (Public and Private key).   
+
+On the remote server, the list of **public keys** is maintained (usually) in the `~/.ssh/authorized_keys` . When the client connects to the remote server using the PRIVATE KEY `ssh -v -i ~/.ssh/id_rsa user@server.nixcraft.com`.
+
+PKI:
+Private Key (used for decryption)
+Public Key (used for encryption)
 
 https://kb.sos-berlin.com/display/PKB/Authentication+methods+for+SSH
 
