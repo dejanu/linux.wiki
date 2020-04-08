@@ -34,8 +34,8 @@ $exit
 $ ps -f  
 - bash (which is the login shell process) . 
   bash (which is the forked **fork() ** process from the login shell process) . 
-```
-
+```. 
+- executing a file `. ./config.sh`  does not make any changes in the current shell, if intended, whereas the sourced file `source config.sh` makes the changes in the current shell itself.
 
 The shell vars come from 3 sources:
 
