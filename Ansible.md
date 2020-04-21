@@ -4,6 +4,10 @@
 * Configuration (`/etc/ansible/ansible.cfg`) check: `$ansible-config list`
 * Ansible inventory commands: `$ansible-inventory --list` or `$ansible-inventory --graph`
 
+ 
+
+* Fork the linter: https://github.com/adrienverge/yamllint. 
+
 
 ### Ad-hoc commands
 
