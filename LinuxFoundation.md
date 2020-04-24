@@ -72,7 +72,7 @@ ulimit -n
 * process states : running, sleeping(waiting), stopped(suspended Ctrl+Z sends SIGSTOP), zombie
 
 * **fork** - original parent process keeps running while the child process starts
-* *exec** - original parent process terminates and child parent inherits the process ID of the parent
+* **exec** - original parent process terminates and child parent inherits the process ID of the parent
 * when the user types a command in the shell a new process is created (using **fork** from the user's login shell then the command is loaded onto child process space via **exec** system call)
 
 ```
@@ -83,7 +83,13 @@ ps -elf
 * `nice -n 5 command [args]` = niceness value can range from -20 (the highest priority) to +19 (the lowest priority) aka set priorities 
 
 
+***
 
+3. Signals (Inter_Process Communication)
+
+- Are used to emit notifications for processes to take action in response to unpredictable events
+- `kill -l` list signals , basic syntax `kill <SIGNAL> <PID>`
+- `pkill -u libby foobar` kills process foobar of libby user
 
 
 
