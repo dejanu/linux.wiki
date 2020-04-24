@@ -92,5 +92,16 @@ ps -elf
 - `pkill -u libby foobar` kills process foobar of libby user
 
 
+***
+
+4. Package Management Systems
+
+- **rpm** = Redhat Package Manager (Centos, Fedora) + SUSE (OpenSuse)
+- **dpkg** = Debian Package Manager (Ubuntu, Debian, Mint)
+- https://www.digitalocean.com/community/tutorials/package-management-basics-apt-yum-dnf-pkg. 
+- package types: Binary, Source (`rrpmbuild --rebuild -rb p7zip-16.02-16.el8.src.rpm`)
+- low-level utilities (rpm, dpkg) and high-level utilities (yum,dnf,apt,apt-get)
+- EPEL (Extra Packages for Enterprise Linux) - external package repository 
+
 
 
