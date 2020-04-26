@@ -171,6 +171,11 @@ yum install <package>
 # install rpm package
 yum localinstall <package.rpm>
 
+# check if updates are needed on local system
+yum update
+yum list updates
+yum check-updates
+
 # update package
 yum update <package>
 
@@ -184,6 +189,12 @@ yum info <package>
 # check file to which package it's belonging to $rpm -fq file
 yum provides </path/to/file>
 yum provides "/logrotate.conf"
+
+# all packages with bash reference/installed and available/package info/dependencies
+yum search bash
+yum list bash
+yum info bash
+yum deplist bash
 ```
  
 
