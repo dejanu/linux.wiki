@@ -91,7 +91,33 @@ ps -elf
 - `kill -l` list signals , basic syntax `kill <SIGNAL> <PID>`
 - `pkill -u libby foobar` kills process foobar of libby user
 
+***
+14. Process monitoring
 
+  - process monitoring tools: `top`-process activity dynamically updated , `ps`-detailed information about processes , `uptime`-how long the system is running and average load, `mpstat`-multiprocessor usage, `iostat`-CPU utilisation and I/O statistics, `sar`-display and collect info about system activity, `strace`-information about sys calls a process makes
+  - ps is the workhorse for displaying characteristics and it reads information from `/proc`
+  - ps possibilities 
+    1. UNIX-style: options which must be preceded by `-`
+    2. BSD-style: options, which must not be preceded by `-`
+    3. GNU-style long option, each of which must be preceded by `--`
+```
+###  BSD-style: display all processes owned by you and Lift the BSD-style "must have a tty" restriction
+ps aux 
+# USER       PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND[Actual process or command]
+
+ps auxf # will show the ancestry tree
+
+# specified used-defined format for the ps output: [parent PID, PID, percentage memory usage
+ps e -o ppid,pid,etime,command,pmem,pcpu
+
+### UNIX-style: display all processes (background ones to) using BSD long format with full format listing
+ps -elf
+
+# add columns besides the default values 
+ps -ef -O ppid,etime,pmem,command
+
+
+```
 ***
 
 4. _Package Management Systems_
