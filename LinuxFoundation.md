@@ -109,6 +109,11 @@ ps -elf
     - `/var/lib/rpm` = default directory which holds the RPM database (in form of Berkeley DB Hash Files). 
 
 ```bash
+
+# error: rpmdb: damaged header #929 retrieved -- skipping.  
+rm -f /var/lib/rpm/__db* # remove lock files
+rpm --rebuilddb
+
 # alternative db directory
 rpm --dbpath
 
