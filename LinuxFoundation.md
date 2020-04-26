@@ -114,20 +114,20 @@ rpm --dbpath
 # repair/rebuild DB
 rpm --rebuild
 
-# list installed packages (yum list installed)
+# list installed packages 
+# yum list installed
 rpm -qa
 
 # which version of the package is installed
-rpm -q </path/to/package>
+rpm -q <package.rpm>
 
 # information about the package (e.g if it is Relocatable)
-rpm -qip </path/to/package> ??? TBD
-rpm -qil </path/package/>
+rpm -qip <package.rpm> 
 
-# list all files from the package
-ls -lF $(rpm -ql </path/package>)
+# list all files from the package aka ls -lF $(rpm -ql </path/package>)
+rpm -qil <package.rpm>
 
-# verify if the files from the pacakge are consistent with RPM database
+# verify if the files from the package are consistent with RPM database
 rpm -Va </path/to/package> # no output means the package is ok
 
 # install pacakage
@@ -141,7 +141,6 @@ rpm -Fvh *.rpm
 
 # uninstall a package using --test flag before
 rpm -e --test <package> (not path to package)
-
 ```
     - helper scripts used by RPM resides in `/usr/lib/rpm`
     - 
