@@ -153,6 +153,9 @@ rpm -e --test <package> (not path to package)
   - toggle a particular repo in `/etc/yum.repos.d` change value from `enabled` to 0 or 1
   - dnf = next generation replacement for yum
 ```bash
+# clear repo cache
+yum clean all
+
 # search for package
 yum search <package>
 yum list
