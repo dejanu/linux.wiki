@@ -156,6 +156,9 @@ rpm -e --test <package> (not path to package)
 yum search <package>
 yum list
 
+# install package e.g yum install ngnix
+yum install <package> 
+
 # list installed / available packages
 yum list installed [installed | updates | available ]
 
