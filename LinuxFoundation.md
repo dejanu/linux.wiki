@@ -112,7 +112,7 @@ ps -elf
 rpm --dbpath
 
 # repair/rebuild DB
-rpm --rebuild
+rpm --rebuilddb
 
 # list installed packages 
 # yum list installed
