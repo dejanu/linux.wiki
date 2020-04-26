@@ -121,13 +121,26 @@ rpm -qa
 rpm -q </path/to/package>
 
 # information about the package (e.g if it is Relocatable)
-rpm -qip </path/to/package>
+rpm -qip </path/to/package> ??? TBD
+rpm -qil </path/package/>
+
+# list all files from the package
+ls -lF $(rpm -ql </path/package>)
 
 # verify if the files from the pacakge are consistent with RPM database
 rpm -Va </path/to/package> # no output means the package is ok
 
 # install pacakage
 rpm -ivh <package.rpm>
+
+# upgrade package (also remove the old package)
+rpm -Uvh <package.rpm>
+
+# freshening packages in current dir (when download patches and what to upgrade packages already installed)
+rpm -Fvh *.rpm
+
+# uninstall a package using --test flag before
+rpm -e --test <package> (not path to package)
 
 ```
     - helper scripts used by RPM resides in `/usr/lib/rpm`
