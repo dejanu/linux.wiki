@@ -151,6 +151,7 @@ rpm -e --test <package> (not path to package)
   - yum configuration: `/etc/yum.conf` 
   - OS patches and update: `/var/log/yum.log`
   - toggle a particular repo in `/etc/yum.repos.d` change value from `enabled` to 0 or 1
+  - dnf = next generation replacement for yum
 ```bash
 # search for package
 yum search <package>
@@ -159,11 +160,18 @@ yum list
 # install package e.g yum install ngnix
 yum install <package> 
 
+# install rpm package
+yum localinstall <package.rpm>
+
+# update package
+yum update <package>
+
 # list installed / available packages
 yum list installed [installed | updates | available ]
 
 # info about package $rpm -qip package
 yum info <package>
+
 
 # check file to which package it's belonging to $rpm -fq file
 yum provides </path/to/file>
