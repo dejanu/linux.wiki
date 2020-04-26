@@ -118,13 +118,13 @@ rpm --rebuilddb
 # yum list installed
 rpm -qa
 
-# which version of the package is installed
-rpm -q <package.rpm>
+# check file to which package it's belonging to
+rom -qf </path/to/file>
 
 # information about the package (e.g if it is Relocatable)
 rpm -qip <package.rpm> 
 
-# list all files from the package aka ls -lF $(rpm -ql </path/package>)
+# list all files from the package aka $ls -lF $(rpm -ql </path/package>)
 rpm -qil <package.rpm>
 
 # verify if the files from the package are consistent with RPM database
