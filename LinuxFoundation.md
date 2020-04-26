@@ -148,6 +148,7 @@ rpm -e --test <package> (not path to package)
 
   - resolves dependencies automatically it also caches information to speed up performance
   - repos configuration: `/etc/yum.repos.d`
+  - yum configuration: `/etc/yum.conf` 
   - OS patches and update: `/var/log/yum.log`
   - toggle a particular repo in `/etc/yum.repos.d` change value from `enabled` to 0 or 1
 ```bash
