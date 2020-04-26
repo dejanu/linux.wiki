@@ -120,7 +120,7 @@ rpm --rebuilddb
 rpm -qa
 
 # check file to which package it's belonging to
-rom -qf </path/to/file>
+rpm -qf </path/to/file>
 
 # information about the package (e.g if it is Relocatable)
 rpm -qip <package.rpm> 
@@ -143,12 +143,13 @@ rpm -Fvh *.rpm
 # uninstall a package using --test flag before
 rpm -e --test <package> (not path to package)
 ```
-  4.2 YUM (high-level package manager):
 
-    - resolves dependencies automatically it also caches information to speed up performance
-    - repos configuration: `/etc/yum.repos.d`
-    - OS patches and update: `/var/log/yum.log`
-    - toggle a particular repo in `/etc/yum.repos.d` change value from `enabled` to 0 or 1
+4.2 YUM (high-level package manager):
+
+  - resolves dependencies automatically it also caches information to speed up performance
+  - repos configuration: `/etc/yum.repos.d`
+  - OS patches and update: `/var/log/yum.log`
+  - toggle a particular repo in `/etc/yum.repos.d` change value from `enabled` to 0 or 1
 ```bash
 # search for package
 yum search <package>
