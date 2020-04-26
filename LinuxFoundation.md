@@ -196,7 +196,18 @@ yum list bash
 yum info bash
 yum deplist bash
 ```
- 
+
+- adding a new yum repo: `vim /etc/yum.repos.d/webmin.repo`
+```
+
+[Webmin]
+name=Webmin Distribution Neutral
+baseurl=http://download.webmin.com/download/yum
+mirrorlist=http://download.webmin.com/download/yum/
+mirrorlist
+enabled=1
+gpgcheck=0
+```
 
 
 
