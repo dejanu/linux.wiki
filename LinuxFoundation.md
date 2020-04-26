@@ -107,14 +107,15 @@ ps aux
 
 ps auxf # will show the ancestry tree
 
-# specified used-defined format for the ps output: [parent PID, PID, percentage memory usage
+# specified user-defined format for the ps output: [parent PID, PID, percentage memory usage
 ps e -o ppid,pid,etime,command,pmem,pcpu
 
 ### UNIX-style: display all processes (background ones to) using BSD long format with full format listing
 ps -elf
 
-# add columns besides the default values 
-ps -ef -O ppid,etime,pmem,command
+# add columns besides the default values (PPID is shown in the default ps -elf)
+ps -ef -O etime,pmem,command
+
 
 
 ```
