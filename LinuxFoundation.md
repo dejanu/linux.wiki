@@ -1,4 +1,4 @@
-1. Linux Filesystem Tree Layout
+1. _Linux Filesystem Tree Layout_
 
 - one large logical filesystem which can contain one or many distinct filesystems mounted at various points
 
@@ -31,7 +31,7 @@ ls -l /proc/PID/fd
 
 ***
 
-2. Processes
+2. _Processes_
 
 * Process = executing program and associated resources (open files, signal handlers) and has various states: running, sleeping 
 * Every process has a **PID** , **PPID**(parent PID), **pgid**(process group ID)
@@ -85,7 +85,7 @@ ps -elf
 
 ***
 
-3. Signals (Inter_Process Communication)
+3. _Signals (Inter_Process Communication)_
 
 - Are used to emit notifications for processes to take action in response to unpredictable events
 - `kill -l` list signals , basic syntax `kill <SIGNAL> <PID>`
@@ -94,7 +94,7 @@ ps -elf
 
 ***
 
-4. Package Management Systems
+4. _Package Management Systems_
 
 - **rpm** = Redhat Package Manager (Centos, Fedora) + SUSE (OpenSuse)
 - **dpkg** = Debian Package Manager (Ubuntu, Debian, Mint)
@@ -102,6 +102,37 @@ ps -elf
 - package types: Binary, Source (`rrpmbuild --rebuild -rb p7zip-16.02-16.el8.src.rpm`)
 - low-level utilities (rpm, dpkg) and high-level utilities (yum,dnf,apt,apt-get)
 - EPEL (Extra Packages for Enterprise Linux) - external package repository 
+
+  4.1 RPM (RedHat Package Manager)
+    - rpm in itself doesn't retrieve packages over the network and installs only from the local machine
+    - types of packages: **binary** (`<name>-<version>-<release>.<distro>.<architecture>.rpm`) and **source** (`<name>-<version>-<release>.<distro>.src.rpm`) also packages with `noarch.rpm` extension don't depend on CPU architecture
+    - `/var/lib/rpm` = default directory which holds the RPM database (in form of Berkeley DB Hash Files)
+```bash
+# alternative db directory
+rpm --dbpath
+
+# repair/rebuild DB
+rpm --rebuild
+
+# list installed packages (yum list installed)
+rpm -qa
+
+# which version of the package is installed
+rpm -q </path/to/package>
+
+# information about the package (e.g if it is Relocatable)
+rpm -qip </path/to/package>
+
+# verify if the files from the pacakge are consistent with RPM database
+rpm -Va </path/to/package> # no output means the package is ok
+
+# install pacakage
+rpm -ivh <package.rpm>
+
+```
+    - helper scripts used by RPM resides in `/usr/lib/rpm`
+    - 
+
 
 
 
