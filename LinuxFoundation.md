@@ -106,7 +106,8 @@ ps -elf
   4.1 RPM (RedHat Package Manager)
     - rpm in itself doesn't retrieve packages over the network and installs only from the local machine
     - types of packages: **binary** (`<name>-<version>-<release>.<distro>.<architecture>.rpm`) and **source** (`<name>-<version>-<release>.<distro>.src.rpm`) also packages with `noarch.rpm` extension don't depend on CPU architecture
-    - `/var/lib/rpm` = default directory which holds the RPM database (in form of Berkeley DB Hash Files)
+    - `/var/lib/rpm` = default directory which holds the RPM database (in form of Berkeley DB Hash Files). 
+
 ```bash
 # alternative db directory
 rpm --dbpath
@@ -142,8 +143,28 @@ rpm -Fvh *.rpm
 # uninstall a package using --test flag before
 rpm -e --test <package> (not path to package)
 ```
-    - helper scripts used by RPM resides in `/usr/lib/rpm`
-    - 
+  4.2 YUM (high-level package manager):
+
+    - resolves dependencies automatically it also caches information to speed up performance
+    - repos configuration: `/etc/yum.repos.d`
+    - OS patches and update: `/var/log/yum.log`
+    - toggle a particular repo in `/etc/yum.repos.d` change value from `enabled` to 0 or 1
+```bash
+# search for package
+yum search <package>
+yum list
+
+# list installed / available packages
+yum list installed [installed | updates | available ]
+
+# info about package $rpm -qip package
+yum info <package>
+
+# check file to which package it's belonging to $rpm -fq file
+yum provides </path/to/file>
+yum provides "/logrotate.conf"
+```
+ 
 
 
 
