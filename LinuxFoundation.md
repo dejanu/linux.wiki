@@ -81,7 +81,13 @@ ps -elf
 ```
 
 * `nice -n 5 command [args]` = niceness value can range from -20 (the highest priority) to +19 (the lowest priority) aka set priorities 
+```
+# start bash with nice value of 10
+nice -n 10 bash
 
+# change the value of bash session to 15
+renice -n 15 -p (ppid)
+```
 
 ***
 
@@ -121,6 +127,8 @@ ps -ef -O etime,pmem,command
 
 # visual description of the process ancestry
 pstree -aAp <PID>
+
+
 ```
   - `top` = interactive use `1` (each CPPU shown separately) , `i` (only interactive processes are shown), `l` (show load)
 
