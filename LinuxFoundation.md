@@ -102,23 +102,28 @@ ps -elf
     3. GNU-style long option, each of which must be preceded by `--`
 ```
 ###  BSD-style: display all processes owned by you and Lift the BSD-style "must have a tty" restriction
+## USER  PID %CPU %MEM    VSZ   RSS TTY  STAT START   TIME COMMAND
 ps aux 
-# USER       PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND[Actual process or command]
-
 ps auxf # will show the ancestry tree
 
 # specified user-defined format for the ps output: [parent PID, PID, percentage memory usage
+ps -o ppid,pid,etime,command,pmem,pcpu
 ps e -o ppid,pid,etime,command,pmem,pcpu
 
 ### UNIX-style: display all processes (background ones to) using BSD long format with full format listing
+## UID  PID  PPID  F %CPU PRI NI   SZ    RSS WCHAN     S     ADDR TTY    TIME CMD     STIME
 ps -elf
+
 
 # add columns besides the default values (PPID is shown in the default ps -elf)
 ps -ef -O etime,pmem,command
 
 
-
+# visual description of the process ancestry
+pstree -aAp <PID>
 ```
+  - `top` = interactive use `1` (each CPPU shown separately) , `i` (only interactive processes are shown)
+
 ***
 
 4. _Package Management Systems_
