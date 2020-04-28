@@ -122,7 +122,7 @@ ps -ef -O etime,pmem,command
 # visual description of the process ancestry
 pstree -aAp <PID>
 ```
-  - `top` = interactive use `1` (each CPPU shown separately) , `i` (only interactive processes are shown)
+  - `top` = interactive use `1` (each CPPU shown separately) , `i` (only interactive processes are shown), `l` (show load)
 
 ***
 
