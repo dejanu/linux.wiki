@@ -249,6 +249,19 @@ enabled=1
 gpgcheck=0
 ```
 
+***
 
+14. _I/O monitoring_ and _I/O scheduling_
+
+  - system I/O bound when the CPU is in IDLE waiting for I/O to complete or the network is waiting to clear buffers
+  - Network, RAM, CPU can wait for the I/O to complete
+  - `iostat` = monitoring I/O devices activity `iostat -k` [KB] `iostat -m` [MB] `iostat -xk` [extended] (utilisation % close to 100 => system I/O bound)
+  - `iotop` = display table of current I/O usage dynamically
+  - `ionice` = set I/O scheduling and priority for a given process `ionice [-c class] [-n priority] [-p pid] [command [args]]`
+  - I/O raporting bonnie and fs_mark
+  - system performance depends on optimising I/O scheduling strategy
+  - block layer [I/O scheduler - interface] low-level physical devices. I/O scheduler prioritises requests from Virtual Memory and Virtual File System to block-devices 
+
+  
 
 
