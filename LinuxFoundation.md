@@ -1,3 +1,10 @@
+0. _The Boot Process
+
+Power On -> BIOS SW(stored on a ROM chip on the motherboard) initializes the HW -> BootLoader(stored on the first sector of the  Hard Disk  aka MBR  or in the EFI/UEFI partition) which loads the kernel image and initial RAM disk into memory.  
+
+- The boot loader loads the Kernel and an initial RAM-based filesystem (**initramfs**)   
+- the kernel run `/sbin/init` and becomes the initial process 
+
 1. _Linux Filesystem Tree Layout_
 
 - one large logical filesystem which can contain one or many distinct filesystems mounted at various points
