@@ -86,8 +86,14 @@ In order to use -J flag, be sure tho have the version of  OpenSSH 7.3p1 or later
 
 `#ssh -o ProxyCommand="ssh -i ~/.ssh/private_key -W %h:%p jumpserver" destinationserver` . 
 
-* Prevent timeout:
+* Prevent timeout (client side) by sending a “null packet” every 10:  
 `ssh -o ServerAliveInterval=10 user@host`
+* Prevent timeout (server side) `vim /etc/ssh/sshd_config`:
+```
+ClientAliveInterval 120
+ClientAliveCountMax 720
+```
+
 ***
 
 **ssh: Could not resolve hostname target1: Name or service not found** 
