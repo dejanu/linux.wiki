@@ -36,6 +36,8 @@ Public Key (used for encryption)
 
 https://kb.sos-berlin.com/display/PKB/Authentication+methods+for+SSH
 
+The SSH command execution shell is a `non-interactive shell`, whereas your normal shell is either a login shell or an interactive shell
+
 ***
 * Login using another port besides 22 : `ssh user@192.168.1.1 -p 26`  
 * Login and specifying the location of identity file: ` ssh -i sshkey.private user@localhost`  
