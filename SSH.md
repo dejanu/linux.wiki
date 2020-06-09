@@ -58,11 +58,27 @@ https://www.digitalocean.com/community/tutorials/how-to-configure-custom-connect
 ` ECDSA key fingerprint is SHA256: 09asdd9dsfd09d1`  
 
 2. From the server perspective the admin can control the sshd server (`/etc/ssh/sshd_config`) and configure ssh ports, allowing root login etc
-`$chmod 600 ~/.ssh/config`
-***
-### ~/.ssh/config  
 
-- file used to configure the ssh on host to create aliases and   
+***
+Configuring *OpenSSH* server:  
+
+The ssh server uses `/etc/ssh/sshd_config` , general configurations:
+```bash
+
+Port 22
+PermitRootLogin yes
+
+# local address on which ssd should listen to
+ListenAddress host|IPv4_addr|IPv6_addr #192.168.0.100
+
+```
+
+***
+Configuring `SSH Client`:
+
+ 
+
+- The ssh client uses `~/.ssh/config` to configure the ssh on host to create aliases:   
 
 ```bash
 # config used to ssh using a jump-server, usage: `$ssh nfea21`
