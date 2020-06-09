@@ -40,5 +40,5 @@ SELINUX=disabled
 
 ### Login shell message
 
-`/etc/profile.d/lang.sh: line 19: warning: setlocale: LC_CTYPE: cannot change locale (UTF-8): No such file or directory`. just `$ cat < EOL > /etc/environment LANG=en_US.utf-8 LC_ALL=en_US.utf-8 EOL`
+`/etc/profile.d/lang.sh: line 19: warning: setlocale: LC_CTYPE: cannot change locale (UTF-8): No such file or directory`. just `$ cat << EOL >> /etc/environment LANG=en_US.utf-8 LC_ALL=en_US.utf-8 EOL`
 
