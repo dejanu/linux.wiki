@@ -41,9 +41,10 @@ The SSH command execution shell is a `non-interactive shell`, whereas your norma
 ***
 * Login using another port besides 22 : `ssh user@192.168.1.1 -p 26`  
 * Login and specifying the location of identity file: ` ssh -i sshkey.private user@localhost`  
-* sshd - OpenSSH SSH daemon (SSHD is the server and SSH is the client) .  
+* Copy public key (authorised key) on the the server (sshd machine) : `ssh-copy-id -i sshkey.public user@host`
+
 * SSH can use either "RSA" (Rivest-Shamir-Adleman) or "DSA" ("Digital Signature Algorithm") keys.  
-* ssh-keygen - generates RSA key (ask for a file in which will store the **private** key) and the **public key** is stored in a file with the same name, but with **.pub** appended.   
+* `ssh-keygen` - generates RSA key (ask for a file in which will store the **private** key) and the **public key** is stored in a file with the same name, but with **.pub** appended.   
 On the client side run `ssh-keygen` it will result `~/.ssh/id_rsa (private key)` and `/.ssh/id_rsa.pub (public key)`   
 On the server side the **public key** goes on the server in the file `.ssh/authorized_keys`   
   
