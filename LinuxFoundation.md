@@ -1,4 +1,4 @@
-0. _The Boot Process
+0. _The Boot Process_
 
 Power On -> BIOS SW(stored on a ROM chip on the motherboard) initializes the HW -> BootLoader(stored on the first sector of the  Hard Disk  aka MBR  or in the EFI/UEFI partition) which loads the kernel image and initial RAM disk into memory.  
 
@@ -166,7 +166,7 @@ Source (`rrpmbuild --rebuild -rb p7zip-16.02-16.el8.src.rpm`).
 rm -f /var/lib/rpm/__db* # remove lock files
 rpm --rebuilddb
 
-# alternative db directory
+# alternative db directory (not /var/lib/rpm)
 rpm --dbpath
 
 # repair/rebuild DB
@@ -188,7 +188,7 @@ rpm -qil <package.rpm>
 # verify if the files from the package are consistent with RPM database
 rpm -Va </path/to/package> # no output means the package is ok
 
-# install pacakage
+# install package
 rpm -ivh <package.rpm>
 
 # upgrade package (also remove the old package)
