@@ -143,14 +143,19 @@ pstree -aAp <PID>
 
 4. _Package Management Systems_
 
-- **rpm** = Redhat Package Manager (Centos, Fedora) + SUSE (OpenSuse)
-- **dpkg** = Debian Package Manager (Ubuntu, Debian, Mint)
-- https://www.digitalocean.com/community/tutorials/package-management-basics-apt-yum-dnf-pkg. 
-- package types: Binary, Source (`rrpmbuild --rebuild -rb p7zip-16.02-16.el8.src.rpm`)
-- low-level utilities (rpm, dpkg) and high-level utilities (yum,dnf,apt,apt-get)
-- EPEL (Extra Packages for Enterprise Linux) - external package repository 
+- **rpm** = Redhat Package Manager (RHEL, Centos, Fedora) + SUSE (OpenSuse)
+- **dpkg** = Debian Package Manager (Debian, Ubuntu, Mint)
 
-  4.1 RPM (RedHat Package Manager)
+- A give package may contain (executable files, data files, installation scripts, config files) https://www.digitalocean.com/community/tutorials/package-management-basics-apt-yum-dnf-pkg. 
+
+- package types: 
+Binary (must be compiled for each type/architecture of machine). 
+Source (`rrpmbuild --rebuild -rb p7zip-16.02-16.el8.src.rpm`). 
+
+- low-level utilities (rpm, dpkg) and high-level utilities (yum,dnf,apt,apt-get)
+-  Every distribution has one or more package repositories where system utilities go to obtain software and to update with new versions, there are also external repositories like EPEL (Extra Packages for Enterprise Linux) - external package repository 
+
+      4.1 RPM (RedHat Package Manager)
     - rpm in itself doesn't retrieve packages over the network and installs only from the local machine
     - types of packages: **binary** (`<name>-<version>-<release>.<distro>.<architecture>.rpm`) and **source** (`<name>-<version>-<release>.<distro>.src.rpm`) also packages with `noarch.rpm` extension don't depend on CPU architecture
     - `/var/lib/rpm` = default directory which holds the RPM database (in form of Berkeley DB Hash Files). 
