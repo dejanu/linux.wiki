@@ -18,6 +18,9 @@ Give the router a host-name and domain name
 Generate a set of secret keys to be used for encryption and decryption      
 
 ***
+The ssh daemon is started when init process executes the sshd init script, which is responsible for launching the **sshd daemon**.
+
+***
 ###
 SSH Login:
 * Password based:
