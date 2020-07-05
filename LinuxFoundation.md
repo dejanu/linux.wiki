@@ -76,7 +76,7 @@ ulimit -n 1600
 ulimit -n 
 
 ```
-* process states : running, sleeping(waiting), stopped(suspended Ctrl+Z sends SIGSTOP), zombie
+* process states : running -> sleeping(waiting) -> stopped(suspended Ctrl+Z sends SIGSTOP)-> zombie
 
 * **fork** - original parent process keeps running while the child process starts
 * **exec** - original parent process terminates and child parent inherits the process ID of the parent
