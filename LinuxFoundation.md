@@ -119,7 +119,8 @@ ps -elf
 3. _Signals (Inter_Process Communication)_
 
 - Are used to emit notifications for processes to take action in response to unpredictable events
-- `kill -l` list signals , basic syntax `kill <SIGNAL> <PID>`
+- Processes cannot send signals to another process directly, this is done by the kernel via sys-calls.
+- `kill -l` list signals , basic syntax `kill <SIGNAL> <PID>` (default values is 15 `SIGTERM`)
 - `pkill -u libby foobar` kills process foobar of libby user
 
 ***
