@@ -122,6 +122,9 @@ ps -elf
 - Processes cannot send signals to another process directly, this is done by the kernel via sys-calls.
 - `kill -l` list signals , basic syntax `kill <SIGNAL> <PID>` (default values is 15 `SIGTERM`)
 - `pkill -u libby foobar` kills process foobar of libby user
+- `pkill -HUP rsyslogd` (HUP has different behaviour for daemons , make rsyslog do re-read config file0 
+- `killall -9 bash` kill all process with a given name
+
 
 ***
 14. Process monitoring
