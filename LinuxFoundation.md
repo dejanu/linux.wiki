@@ -64,36 +64,54 @@ ls -l /bin/passwd
 
 * When a process is started it has its own isolated space and it uses system calls to indirectly access the HW (the HW is managed by the kernel)
 
+**ULIMIT**
+
+- there are 2 kinds of limits: HARD (set by the user) and SOFT (cannot exceed the hard limit). 
+- usage: ulimit [options] [limit]
+
 ```
-# ulimit command that displays/resets a number of resource limits associated with processes running under a shell
+# ulimit command that reports/sets/resets a number of resource limits (file-size writing limits) associated with processes running under a shell
+
+# list current limits
 ulimit -a
 
+# check HARD limit
+ulimit -H -n
 
-# increase no of file descriptors (soft resources)
-ulimit -n 1600
+# check SOFT limit
+ulimit -S -n
 
 # no of leak-ed file descriptors supported by OS
 ulimit -n 
 
-```
-* process states : running -> sleeping(waiting) -> stopped(suspended Ctrl+Z sends SIGSTOP)-> zombie
-
-* **fork** - original parent process keeps running while the child process starts
-* **exec** - original parent process terminates and child parent inherits the process ID of the parent
-* when the user types a command in the shell a new process is created (using **fork** from the user's login shell then the command is loaded onto child process space via **exec** system call)
+# increase no of file descriptors (soft resources)
+ulimit -n 1600
 
 ```
-# list all process on the system PID PPID PRI(priority) NI(nice value)
-ps -elf
-```
 
-* `nice -n 5 command [args]` = niceness value can range from -20 (the highest priority) to +19 (the lowest priority) aka set priorities 
+**NICE**
+
+- `nice -n 5 command [args]` = niceness value can range from -20 (the highest priority) to +19 (the lowest priority) aka set priorities 
+- `nice` execute a process with modified priority and `renice` change the priority of an already running process
+
 ```
 # start bash with nice value of 10
 nice -n 10 bash
 
 # change the value of bash session to 15
 renice -n 15 -p (ppid)
+
+# increase niceness by 5 units
+renice +5 <PID>
+
+```
+
+* process states : running -> sleeping(waiting) -> stopped(suspended Ctrl+Z sends SIGSTOP)-> zombie
+
+
+```
+# list all process on the system PID PPID PRI(priority) NI(nice value)
+ps -elf
 ```
 
 ***
