@@ -273,6 +273,20 @@ yum deplist bash
 # show available repositories
 yum repolist
 ```
+```
+# all packages that contain bash in their name
+$ yum search bash
+
+# installed and available bash packages 
+$ sudo yum list bash
+
+# package info
+$ sudo yum info bash
+
+# dependencies for package
+$ sudo yum deplist bash
+```
+
 
 - adding a new yum repo: `vim /etc/yum.repos.d/webmin.repo`
 ```
