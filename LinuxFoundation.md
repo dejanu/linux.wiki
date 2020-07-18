@@ -178,7 +178,7 @@ Source (`rrpmbuild --rebuild -rb p7zip-16.02-16.el8.src.rpm`).
 -  Every distribution has one or more package repositories where system utilities go to obtain software and to update with new versions, there are also external repositories like EPEL (Extra Packages for Enterprise Linux) - external package repository 
 
       4.1 RPM (RedHat Package Manager)
-    - rpm in itself doesn't retrieve packages over the network and installs only from the local machine
+    - rpm in itself doesn't retrieve packages over the network ,if not provided URI rpm installs only from the local machine
     - types of packages: **binary** (`<name>-<version>-<release>.<distro>.<architecture>.rpm`) and **source** (`<name>-<version>-<release>.<distro>.src.rpm`) also packages with `noarch.rpm` extension don't depend on CPU architecture
     - `/var/lib/rpm` = default directory which holds the RPM database (in form of Berkeley DB Hash Files). 
 
@@ -242,7 +242,7 @@ yum list
 # install package e.g yum install ngnix
 yum install <package> 
 
-# install rpm package
+# install from .rpm package
 yum localinstall <package.rpm>
 
 # check if updates are needed on local system
@@ -269,6 +269,9 @@ yum search bash
 yum list bash
 yum info bash
 yum deplist bash
+
+# show available repositories
+yum repolist
 ```
 
 - adding a new yum repo: `vim /etc/yum.repos.d/webmin.repo`
@@ -282,6 +285,8 @@ mirrorlist
 enabled=1
 gpgcheck=0
 ```
+
+You can (but should not) also turn off integrity checking with the `gpgcheck` variable.  
 
 ***
 
