@@ -9,7 +9,7 @@ as well as by the DisplayManager when the desktop session loads. Proxy configura
 `~/.bash_profile`	user-specific settings and actions (login shells only)  
 `~/.bashrc`		user-specific settings and actions (all non-login shells, i.e. sub-shells and shell scripts, in particular cron scripts)    
 ```bash
-# paste it ~/.bash_profile
+# paste it ~/.profile
 
 if [ -f ~/.bash_profile ];then source ~/.bash_profile;fi
 ```
