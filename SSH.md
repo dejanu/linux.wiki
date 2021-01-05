@@ -47,9 +47,10 @@ The SSH command execution shell is a `non-interactive shell`, whereas your norma
 * Copy public key (authorised key) on the the server (sshd machine) : `ssh-copy-id -i sshkey.public user@host`
 
 * SSH can use either "RSA" (Rivest-Shamir-Adleman) or "DSA" ("Digital Signature Algorithm") keys.  
-* `ssh-keygen` - generates RSA key (ask for a file in which will store the **private** key) and the **public key** is stored in a file with the same name, but with **.pub** appended.   
-On the client side run `ssh-keygen` it will result `~/.ssh/id_rsa (private key)` and `/.ssh/id_rsa.pub (public key)`   
-On the server side the **public key** goes on the server in the file `.ssh/authorized_keys`   
+* `ssh-keygen -C email.address` - generates RSA key (ask for a file in which will store the **private** key) and the **public key** is stored in a file with the same name, but with **.pub** appended.   
+On the client side run `ssh-keygen` it will result `~/.ssh/id_rsa (private key)` and `/.ssh/id_rsa.pub (public key)`.  
+On the client side run `ssh-add ~/.ssh/private_key` to add ssh priavate key into ssh-authentication agent.  
+On the server side the **public key** goes on the server in the file `.ssh/authorized_keys`.   
   
 * SSH clients store host keys for hosts they have ever connected to `ssh-keyscan -H github.com >> ~/.ssh/known_hosts` or a simple `ssh user@host -p port`. These stored host _public keys_ are called known host keys, and the collection is often called **known_hosts** in `~/.ssh/` directory.  
 
