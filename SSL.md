@@ -84,7 +84,7 @@ openssl req -sha256 -new -newkey rsa:2048 -nodes –keyout <SERVER>.key -subj '<
 
 ### convert .p12 into .jks
 
-keytool -importkeystore -deststorepass <STOREPASS>  -destkeypass <STOREPASS>  -destkeystore <FQDN>.jks -srckeystore <FQDN>.p12 -srcstoretype PKCS12 -srcstorepass <STOREPASS>
+`keytool -importkeystore -deststorepass <STOREPASS>  -destkeypass <STOREPASS>  -destkeystore <FQDN>.jks -srckeystore <FQDN>.p12 -srcstoretype PKCS12 -srcstorepass <STOREPASS>`
 
  
 
