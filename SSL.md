@@ -1,0 +1,151 @@
+### General Info:
+
+ 
+
+* SSL(Secure Sockets Layer) - creates encrypted communication between web-browsers and web-servers, to create a secure connection an SSL Certificate is used
+
+* PKI (Public Key Infrastructure) - framework for managing digital certificates and public key encryption, and facilitates the secure transfer over the internet. CA is the third-party source of trust
+
+* SCEP (Simple Certificate Enrollment Protocol) - protocol designed to make the issuing of digital certs scalable
+
+* CA (Certificate Authority) - entity responsible for issuing digital certificates
+
+* CSR (Certificate Signing Request)
+
+* OpenSSL - open-source command line tool, used to generate Private Keys, create CSR, install SSL/TLS certificate and indentify certificate information. eg create PKCS12 bundle
+
+* CN - Common Name  Fully Qualified Domain Name (FQDN), is the characteristic value within a Distinguished Name. Typically, it is composed of Host Domain Name and looks like, "www.symantec.com" /"symantec.com"
+
+ 
+
+ 
+
+### Certstore types:
+
+ 
+
+* JKS (Java Key Store) - Java certstore aka container of certificates (.jks)  
+
+ 
+
+* KDB (Key Database File) - IBM MQ certstore (.kdb). Each encoded KDB has an associated STASH file (.sth) which holds encoded passwords that allow programs to access the KDB.
+
+ 
+
+* PKCS12 (Public-Key Cryptography Standards) - archive file format for storing many cryptography objects as a single file ( eg: .p12 file which contains a bundle of Private Key + Intermediate CA Server certificate + Trust Chain + ROOT CA Certificate)
+
+ 
+
+* .pem -  container format that may include just the public certificate (such as with Apache installs, and CA certificate files /etc/ssl/certs) or it may include an entire certificate chain including public key, private key, and root certificates. Confusingly, it may also encode a CSR
+
+ 
+
+* Cacerts -  Java KeyStore
+
+ 
+
+### Cert types:
+
+ 
+
+* Root
+
+* SelfSigned,
+
+* Intermediate
+
+* EndEntity
+
+ 
+
+---------------------------------------------
+
+### cert request = .csr + .key
+
+### Generate RSA private key and  CSR (certificate signing request) using the following command:
+
+ 
+```
+openssl req -new -newkey rsa:2048 -nodes -keyout <SERVER>.key -out server.csr   #generated files `hostname`.key and `hostname.csr`
+
+openssl req -sha256 -new -newkey rsa:2048 -nodes –keyout <SERVER>.key -subj '<INSERT_SUBJECT>' > <FQDN>.csr
+```
+ 
+
+### In  http://openpki  Upload the CSR (`cat server.csr`) into portal and download the  .crt
+
+ 
+
+* .CRT doesn’t have the Private Key => package .crt + .key =>.p12
+
+`openssl pkcs12 -export -inkey <FQDN>.key -in <FQDN>.crt -out <FQDN>.p12 -passout pass: <STOREPASS>`
+
+ 
+
+### convert .p12 into .jks
+
+keytool -importkeystore -deststorepass <STOREPASS>  -destkeypass <STOREPASS>  -destkeystore <FQDN>.jks -srckeystore <FQDN>.p12 -srcstoretype PKCS12 -srcstorepass <STOREPASS>
+
+ 
+
+ 
+
+### Add trust chain to .jks
+
+keytool -import -file <ROOT_CA> -alias RootCA -keystore <FQDN>.jks -storepass < STOREPASS>
+
+keytool -import -file <SERVER_CA> -alias ServerCA -keystore <FQDN>.jks -storepass < STOREPASS>
+
+ 
+
+ 
+
+### Convert from .pem to .p12
+
+openssl pkcs12 -export -inkey `hostname`.key -in `hostname`.crt -<CHAIN_CERT>.pem -out `hostname`.p12 -passout pass: <STOREPASS>
+
+ 
+
+---------------------------------------------
+
+ This will open an SSL connection to pingfederate.example.com port 443 and print the ssl certificate used by the service. After connecting you can manually send http requests.  This is similar to using telnet to connect to an http service and manually sending an http, i.e GET, request.
+
+ 
+
+### Testing HTTPS Services Using "openssl s_client -connect" Command. The following command can be used to test connectivity to an https service.
+
+ 
+
+`openssl s_client -connect <hostname>:<port>`
+
+ 
+
+### Troubleshoot certificate error
+
+`openssl s_client -connect yourweb:port -prexit`
+
+ 
+
+----------------------------------------------
+
+### cacerts: Java KeyStore .
+
+### Since you trust the CA’s in the cacerts file as entities for signing and issuing certificates to other entities, you must manage the cacerts file carefully. The cacerts file should contain only certificates of the CAs you trust
+
+ 
+
+### check keystore for expired certificates eg: check expired certificates from certstore year 2021|2020|2019 year
+
+ 
+```bash
+keytool -list -v -keystore /path/to/keystore.jks (list content of java keystore)
+
+keytool -list -v -keystore <KEYSTORE> -storepass <STOREPASS>
+
+keytool -list -v -keystore <KEYSTORE> -storepass <STOREPASS>| grep until | grep '2021\|2020\|2019\|2018\|2017'
+```
+ 
+
+### import certificate into keystore
+
+`keytool -import -alias "CERTIFICATE_ALIAS" -file <CERTIFICATE>.crt -keystore <KEYSTORE -noprompt -storepass <STOREPASS>`
