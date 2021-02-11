@@ -60,9 +60,9 @@
 
 ---------------------------------------------
 
-### cert request = .csr + .key
+1) `cert request = .csr + .key`
 
-### Generate RSA private key and  CSR (certificate signing request) using the following command:
+- Generate RSA private key and  CSR (certificate signing request) using the following command:
 
  
 ```
@@ -72,17 +72,16 @@ openssl req -sha256 -new -newkey rsa:2048 -nodes –keyout <SERVER>.key -subj '<
 ```
  
 
-### In  http://openpki  Upload the CSR (`cat server.csr`) into portal and download the  .crt
+2) In  http://openpki  Upload the CSR (`cat server.csr`) into portal and download the  `.crt`
 
  
-
-* .CRT doesn’t have the Private Key => package .crt + .key =>.p12
+3) .CRT doesn’t have the Private Key => package .crt + .key =>.p12
 
 `openssl pkcs12 -export -inkey <FQDN>.key -in <FQDN>.crt -out <FQDN>.p12 -passout pass: <STOREPASS>`
 
  
 
-### convert .p12 into .jks
+4) convert .p12 into .jks
 
 `keytool -importkeystore -deststorepass <STOREPASS>  -destkeypass <STOREPASS>  -destkeystore <FQDN>.jks -srckeystore <FQDN>.p12 -srcstoretype PKCS12 -srcstorepass <STOREPASS>`
 
@@ -90,19 +89,16 @@ openssl req -sha256 -new -newkey rsa:2048 -nodes –keyout <SERVER>.key -subj '<
 
  
 
-### Add trust chain to .jks
-
+5) Add trust chain to .jks
+```
 keytool -import -file <ROOT_CA> -alias RootCA -keystore <FQDN>.jks -storepass < STOREPASS>
 
 keytool -import -file <SERVER_CA> -alias ServerCA -keystore <FQDN>.jks -storepass < STOREPASS>
-
+```
  
+6) Convert from .pem to .p12
 
- 
-
-### Convert from .pem to .p12
-
-openssl pkcs12 -export -inkey `hostname`.key -in `hostname`.crt -<CHAIN_CERT>.pem -out `hostname`.p12 -passout pass: <STOREPASS>
+`openssl pkcs12 -export -inkey `hostname`.key -in `hostname`.crt -<CHAIN_CERT>.pem -out `hostname`.p12 -passout pass: <STOREPASS>`
 
  
 
@@ -149,3 +145,6 @@ keytool -list -v -keystore <KEYSTORE> -storepass <STOREPASS>| grep until | grep 
 ### import certificate into keystore
 
 `keytool -import -alias "CERTIFICATE_ALIAS" -file <CERTIFICATE>.crt -keystore <KEYSTORE -noprompt -storepass <STOREPASS>`
+
+
+-------------------
