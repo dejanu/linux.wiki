@@ -130,7 +130,7 @@ keytool -import -file <SERVER_CA> -alias ServerCA -keystore <FQDN>.jks -storepas
 
  
 
-### check keystore for expired certificates eg: check expired certificates from certstore year 2021|2020|2019 year
+# check keystore for expired certificates eg: check expired certificates from certstore year 2021|2020|2019 year
 
  
 ```bash
@@ -142,9 +142,15 @@ keytool -list -v -keystore <KEYSTORE> -storepass <STOREPASS>| grep until | grep 
 ```
  
 
-### import certificate into keystore
+# import certificate into keystore
 
 `keytool -import -alias "CERTIFICATE_ALIAS" -file <CERTIFICATE>.crt -keystore <KEYSTORE -noprompt -storepass <STOREPASS>`
 
 
 -------------------
+Encrypt suff
+```
+openssl smime -encrypt -binary -outform DER -in application-ina-credentials-p.yml -out application-ina-credentials-p.yml.pass C:/host/certs/publickey.pem
+
+openssl smime -decrypt -binary -inform DER -inkey C:/host/certs/privatekey.pem -in application-ina-credentials-p.yml.pass -out application-ina-credentials-p.yml
+```
