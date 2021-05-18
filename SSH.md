@@ -47,7 +47,7 @@ The SSH command execution shell is a `non-interactive shell`, whereas your norma
 * Copy public key (authorised key) on the the server (sshd machine) : `ssh-copy-id -i sshkey.public user@host`
 
 * SSH can use either "RSA" (Rivest-Shamir-Adleman) or "DSA" ("Digital Signature Algorithm") keys.  
-* `ssh-keygen -C email.address` - generates RSA key (ask for a file in which will store the **private** key) and the **public key** is stored in a file with the same name, but with **.pub** appended.   
+* `ssh-keygen -C "insert_comment"` - generates RSA key (ask for a file in which will store the **private** key) and the **public key** is stored in a file with the same name, but with **.pub** appended.   
 On the client side run `ssh-keygen` it will result `~/.ssh/id_rsa (private key)` and `/.ssh/id_rsa.pub (public key)`.  
 On the client side run `ssh-add ~/.ssh/private_key` to add ssh priavate key into ssh-authentication agent.  
 On the server side the **public key** goes on the server in the file `.ssh/authorized_keys`.   
