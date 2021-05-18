@@ -116,7 +116,16 @@ In order to use -J flag, be sure tho have the version of  OpenSSH 7.3p1 or later
 ClientAliveInterval 120
 ClientAliveCountMax 720
 ```
+* `sshpass` - utility is designed to run SSH using the keyboard-interactive password authentication mode, but in a **NON-INTERACTIVE** way.
+```bash
+#from shell
+sshpass -p 'my_pass_here' ssh aaronkilik@10.42.0.1 'df -h' 
 
+#from script
+sshpass -p 'my_pass_here' ssh -o StrictHostKeyChecking=no username@host.example.com
+```
+
+`sshpass` enables us to provide password (non-interactive password authentication) to the command prompt itself, so that automated shell scripts can be executed
 ***
 
 **ssh: Could not resolve hostname target1: Name or service not found** 
