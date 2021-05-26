@@ -23,8 +23,6 @@ curl -u name:passwd http://machine.domain/full/path/to/file
 
 **GET request and specify headers**
 
-with JSON header:
-
 ```
 # JSON header
 curl -i -H "Accept: application/json" -H "Content-Type: application/json" http://hostname/resource`    
