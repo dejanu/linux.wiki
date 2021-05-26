@@ -1,5 +1,6 @@
 _CURL specify multiple url in the same command vs WGET when you want to download files_  
 ```bash
+
 -i include headers
 -I = -X HEAD, but might not be implemented
 -s silent
@@ -12,9 +13,10 @@ _CURL specify multiple url in the same command vs WGET when you want to download
 ```
 **BASIC auth**
 
-````
+```bash
 
 curl http://name:passwd@machine.domain/full/path/to/file
+
 #specify user and password separately
 curl -u name:passwd http://machine.domain/full/path/to/file
 ```
