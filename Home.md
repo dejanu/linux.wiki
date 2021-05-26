@@ -2,7 +2,12 @@ _CURL specify multiple url in the same command vs WGET when you want to download
 ```bash
 
 -i include headers
+
 -I = -X HEAD, but might not be implemented
+
+# specify http method
+--request GET or -X GET
+
 -s silent
 -v verbose
 
