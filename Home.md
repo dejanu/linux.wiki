@@ -5,7 +5,9 @@ _CURL specify multiple url in the same command vs WGET when you want to download
 -I = -X HEAD, but might not be implemented
 -s silent
 -v verbose
--o output
+
+curl -o myfile save output to myfile
+curl -O save the file as its existing name
  
 -H set header
 -X set http verb
