@@ -1,5 +1,5 @@
 _CURL specify multiple url in the same command vs WGET when you want to download files_  
-```
+```bash
 -i include headers
 -I = -X HEAD, but might not be implemented
 -s silent
@@ -11,18 +11,26 @@ _CURL specify multiple url in the same command vs WGET when you want to download
 -d set data (body)
 ```
 **BASIC auth**
-`curl http://name:passwd@machine.domain/full/path/to/file` or specify user and password separately like in `curl -u name:passwd http://machine.domain/full/path/to/file`
+
+````
+
+curl http://name:passwd@machine.domain/full/path/to/file
+#specify user and password separately
+curl -u name:passwd http://machine.domain/full/path/to/file
+```
 
 **GET request and specify headers**
 
 with JSON header:
 
-`curl -i -H "Accept: application/json" -H "Content-Type: application/json" http://hostname/resource`    
+```
+# JSON header
+curl -i -H "Accept: application/json" -H "Content-Type: application/json" http://hostname/resource`    
 
-with XML:
+# XML header
 
-`curl -H "Accept: application/xml" -H "Content-Type: application/xml" -X GET http://hostname/resource`   
-
+curl -H "Accept: application/xml" -H "Content-Type: application/xml" -X GET http://hostname/resource`   
+```
 **POST:**
 
 Request parameters:
