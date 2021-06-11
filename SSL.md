@@ -74,7 +74,8 @@ PKCS12 (.pfx or .p12): Binary form used on Windows platforms. Stores the private
 
  
 ```
-openssl req -new -newkey rsa:2048 -nodes -keyout <SERVER>.key -out server.csr   #generated files `hostname`.key and `hostname.csr`
+#generated files `hostname`.key and `hostname.csr`
+openssl req -new -newkey rsa:2048 -nodes -keyout <SERVER>.key -out server.csr   
 
 openssl req -sha256 -new -newkey rsa:2048 -nodes –keyout <SERVER>.key -subj '<INSERT_SUBJECT>' > <FQDN>.csr
 ```
@@ -89,25 +90,24 @@ openssl req -sha256 -new -newkey rsa:2048 -nodes –keyout <SERVER>.key -subj '<
 
  
 
-4) convert .p12 into .jks
+4) convert `.p12` into `.jks`
 
 `keytool -importkeystore -deststorepass <STOREPASS>  -destkeypass <STOREPASS>  -destkeystore <FQDN>.jks -srckeystore <FQDN>.p12 -srcstoretype PKCS12 -srcstorepass <STOREPASS>`
 
- 
+  
 
- 
-
-5) Add trust chain to .jks
-```
+5) Add trust chain to `.jks`
+```bash
 keytool -import -file <ROOT_CA> -alias RootCA -keystore <FQDN>.jks -storepass < STOREPASS>
 
 keytool -import -file <SERVER_CA> -alias ServerCA -keystore <FQDN>.jks -storepass < STOREPASS>
 ```
  
-6) Convert from .pem to .p12
+6) Convert from `.pem` to `.p12`
 
-`openssl pkcs12 -export -inkey `hostname`.key -in `hostname`.crt -<CHAIN_CERT>.pem -out `hostname`.p12 -passout pass: <STOREPASS>`
-
+```bash
+openssl pkcs12 -export -inkey `hostname`.key -in `hostname`.crt -<CHAIN_CERT>.pem -out `hostname`.p12 -passout pass: <STOREPASS>`
+```
  
 
 ---------------------------------------------
