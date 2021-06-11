@@ -133,13 +133,13 @@ openssl pkcs12 -export -inkey `hostname`.key -in `hostname`.crt -<CHAIN_CERT>.pe
 
 ----------------------------------------------
 
-# cacerts: Java KeyStore 👍 
+###cacerts: Java KeyStore 👍 
 
 Since you trust the CA’s in the cacerts file as entities for signing and issuing certificates to other entities, you must manage the cacerts file carefully. The cacerts file should contain only certificates of the CAs you trust
 
  
-
-# check keystore for expired certificates eg: check expired certificates from certstore year 2021|2020|2019 year
+-------------------
+Check keystore for expired certificates eg: check expired certificates from certstore year 2021|2020|2019 year
 
  
 ```bash
@@ -150,8 +150,8 @@ keytool -list -v -keystore <KEYSTORE> -storepass <STOREPASS>
 keytool -list -v -keystore <KEYSTORE> -storepass <STOREPASS>| grep until | grep '2021\|2020\|2019\|2018\|2017'
 ```
  
-
-# import certificate into keystore
+-------------------
+Import certificate into keystore
 
 `keytool -import -alias "CERTIFICATE_ALIAS" -file <CERTIFICATE>.crt -keystore <KEYSTORE -noprompt -storepass <STOREPASS>`
 
