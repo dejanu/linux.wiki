@@ -1,6 +1,7 @@
 ### General Info:
 
- 
+ https://stackoverflow.com/questions/7885785/using-openssl-to-get-the-certificate-from-a-server
+
 
 * SSL(Secure Sockets Layer) - creates encrypted communication between web-browsers and web-servers, to create a secure connection an SSL Certificate is used
 
