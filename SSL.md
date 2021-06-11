@@ -133,7 +133,7 @@ openssl pkcs12 -export -inkey `hostname`.key -in `hostname`.crt -<CHAIN_CERT>.pe
 
 ----------------------------------------------
 
-### cacerts: Java KeyStore .
+# cacerts: Java KeyStore 👍 
 
 Since you trust the CA’s in the cacerts file as entities for signing and issuing certificates to other entities, you must manage the cacerts file carefully. The cacerts file should contain only certificates of the CAs you trust
 
