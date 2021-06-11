@@ -16,9 +16,17 @@
 
 * CN - Common Name  Fully Qualified Domain Name (FQDN), is the characteristic value within a Distinguished Name. Typically, it is composed of Host Domain Name and looks like, "www.symantec.com" /"symantec.com"
 
- 
+ ```bash
+# Extensions:
 
- 
+PEM (.pem): Base64 encoded form of DER certificate. Certificate and private key are stored in different files.
+DER (.der): Binary form of PEM certificate used on Java platform. Certificate and private key are stored in different files.
+PEM (.pem): Base64 encoded form of DER certificate. Certificate and private key are stored in different files.
+DER (.der): Binary form of PEM certificate used on Java platform. Certificate and private key are stored in different files.
+CER (.cer): Binary form. Contains certificate owner information and public and private keys.
+PKCS7 (.p7b): ASCII code. Contains the certificate but not the private key.
+PKCS12 (.pfx or .p12): Binary form used on Windows platforms. Stores the private key with the public key.
+``` 
 
 ### Certstore types:
 
