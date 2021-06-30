@@ -39,6 +39,11 @@ Public Key (used for encryption)
 
 https://kb.sos-berlin.com/display/PKB/Authentication+methods+for+SSH
 
+```bash
+
+#convert ssh key from openssh -----END OPENSSH PRIVATE KEY----- to pem format -----BEGIN RSA PRIVATE KEY-----
+ssh-keygen -p -N "" -m pem -f /home/username/.ssh/id_rsa
+
 The SSH command execution shell is a `non-interactive shell`, whereas your normal shell is either a login shell or an interactive shell
 
 ***
