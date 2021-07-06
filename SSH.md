@@ -161,3 +161,16 @@ Starting 2.19.2 Git for Windows comes with `$ ssh -V` OpenSSH v7.9p1 (from 7.7 b
 
 `$ ssh-keygen -m PEM -t rsa -P "" -f id_rsa` to generate the old key format
  
+***
+
+SSH port forwarding 
+
+```
+
+# Local port forwarding lets you connect from your local computer to another server
+ssh -L <source port>:<destination server>:<destination port> <localhost>
+
+# Remote port forwarding
+# |local host| <--> |jumpserver| <--> |SERVER|
+ssh -L 3005:<SERVER>:3005 <USER>@<JUMPSERVER>
+```
