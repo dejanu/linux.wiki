@@ -72,10 +72,35 @@ vi t1
 export PATH=$(cat t1)
 ```
 
--  When are shell var is exported to env var, it will be available as long as the current process lives:  
-`export PATH=$PATH:/dir/with/the/file` - Ephemere   
-In order to make the variable persistent add `export PATH=$PATH:/dir/with/the/file` line in the ~/.bash_profile, ~/.bashrc, or ~/.profile .   
+- Add to path: `export PATH=$PATH:/dir/with/the/file` - Ephemere   
+- In order to make the variable persistent add:`export PATH=$PATH:/dir/with/the/file` line in the ~/.bash_profile, ~/.bashrc, or ~/.profile .   
 - Bullet proof way to add to path: `PATH="${PATH:+${PATH}:}~/opt/bin"`
+- Nice to add to `~/.profile`:
+```bash
+# if running bash
+if [ -n "$BASH_VERSION" ]; then
+    # include .bashrc if it exists
+    if [ -f "$HOME/.bashrc" ]; then
+        . "$HOME/.bashrc"
+    fi
+fi
+
+# set PATH so it includes user's private bin if it exists
+if [ -d "$HOME/bin" ] ; then
+    PATH="$HOME/bin:$PATH"
+fi
+
+# set PATH so it includes user's private bin if it exists
+if [ -d "$HOME/.local/bin" ] ; then
+    PATH="$HOME/.local/bin:$PATH"
+fi
+
+ssh_agent () {
+        eval `ssh-agent -s`
+        ssh-add
+}
+```
+
 - Revert an environment variable to shell variable `$ export -n var_name` or to completely unset the variable `$ unset var_name`   
 
 
