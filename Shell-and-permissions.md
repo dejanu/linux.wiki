@@ -65,7 +65,7 @@ $exit
 `$ echo $PATH`:
 `/Library/Frameworks/Python.framework/Versions/3.6/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/usr/local/go/bin:/Applications/Visual Studio Code.app/Contents/Resources/app/bin` (values for $PATH env are separated by colon operator : ) . 
  
-  Nice hack to remove from PATH:
+Nice hack to remove from PATH:
 ```bash
 echo ${PATH} > t1
 vi t1
@@ -73,9 +73,9 @@ export PATH=$(cat t1)
 ```
 
 -  When are shell var is exported to env var, it will be available as long as the current process lives:  
-`export PATH=$PATH:/place/with/the/file` - Ephemere   
-In order to make the variable persistent add `export PATH=$PATH:/place/with/the/file` line in the ~/.bash_profile, ~/.bashrc, or ~/.profile .   
-
+`export PATH=$PATH:/dir/with/the/file` - Ephemere   
+In order to make the variable persistent add `export PATH=$PATH:/dir/with/the/file` line in the ~/.bash_profile, ~/.bashrc, or ~/.profile .   
+- Bullet proof way to add to path: `PATH="${PATH:+${PATH}:}~/opt/bin"`
 - Revert an environment variable to shell variable `$ export -n var_name` or to completely unset the variable `$ unset var_name`   
 
 
