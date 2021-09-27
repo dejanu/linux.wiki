@@ -39,17 +39,23 @@ Public Key (used for encryption)
 
 https://kb.sos-berlin.com/display/PKB/Authentication+methods+for+SSH
 
+***
+### 
+Types:
+
+* Generate PEM format `-----BEGIN RSA PRIVATE KEY----`:
 ```bash
+ssh-keygen -t rsa -m PEM
+```
 
+* Convert to PEM format `-----BEGIN RSA PRIVATE KEY----`:
+```bash
+ssh-keygen -p -N "" -m pem -f /home/username/.ssh/id_rsa
+```
 
+```bash
 # -----BEGIN OPENSSH PRIVATE KEY----- is not suported by FTP adapter
 # convert ssh key from openssh -----END OPENSSH PRIVATE KEY----- to pem format -----BEGIN RSA PRIVATE KEY-----
-
-# generate PEM format -----BEGIN RSA PRIVATE KEY----   
-ssh-keygen -t rsa -m PEM
-
-# convert to PEM format -----BEGIN RSA PRIVATE KEY----
-ssh-keygen -p -N "" -m pem -f /home/username/.ssh/id_rsa
 
 ```
 The SSH command execution shell is a `non-interactive shell`, whereas your normal shell is either a login shell or an interactive shell
