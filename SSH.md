@@ -43,6 +43,8 @@ https://kb.sos-berlin.com/display/PKB/Authentication+methods+for+SSH
 ### 
 Types:
 
+- A number of crypto algo can be used to generate SSH keys, e.g. RSA,DSA and ECDSA. RSA keys are generally the default ones:
+
 * Generate PEM format `-----BEGIN RSA PRIVATE KEY----`:
 ```bash
 ssh-keygen -t rsa -m PEM
