@@ -121,16 +121,12 @@ openssl pkcs12 -export -inkey `hostname`.key -in `hostname`.crt -<CHAIN_CERT>.pe
 
  
 
-`openssl s_client -connect <hostname>:<port>`
-
- 
-
-### Troubleshoot certificate error
-
-`openssl s_client -connect yourweb:port -prexit`
-
- 
-
+```bash
+##Troubleshoot certificate error
+openssl s_client -connect <URL or IP>:<port> -showcerts
+openssl s_client -connect <URL or IP>:<port> -proxy <URL or IP>:<port>
+openssl s_client -connect <URL or IP>:<port> -prexit
+```
 ----------------------------------------------
 
 ###cacerts: Java KeyStore 👍 
