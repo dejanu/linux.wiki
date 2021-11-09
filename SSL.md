@@ -102,6 +102,9 @@ openssl req -sha256 -new -newkey rsa:2048 -nodes –keyout <SERVER>.key -subj '<
 keytool -import -file <ROOT_CA> -alias RootCA -keystore <FQDN>.jks -storepass < STOREPASS>
 
 keytool -import -file <SERVER_CA> -alias ServerCA -keystore <FQDN>.jks -storepass < STOREPASS>
+
+# store types for -storetype jks -storetype pkcs12 
+
 ```
  
 6) Convert from `.pem` to `.p12`
@@ -143,7 +146,7 @@ keytool -list -v -keystore /path/to/keystore.jks (list content of java keystore)
 
 keytool -list -v -keystore <KEYSTORE> -storepass <STOREPASS>
 
-keytool -list -v -keystore <KEYSTORE> -storepass <STOREPASS>| grep until | grep '2021\|2020\|2019\|2018\|2017'
+keytool -list -v -keystore <KEYSTORE> -storepass <STOREPASS>| grep -E "until:.*2021|2022"
 ```
  
 -------------------
