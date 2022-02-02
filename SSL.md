@@ -163,8 +163,14 @@ openssl smime -encrypt -binary -outform DER -in application-ina-credentials-p.ym
 openssl smime -decrypt -binary -inform DER -inkey C:/host/certs/privatekey.pem -in application-ina-credentials-p.yml.pass -out application-ina-credentials-p.yml
 ```
 ------------------
-Check certificates used by server
+Check certificates used by the server
 ```
 openssl s_client -showcerts stackoverflow.com:443 2>/dev/null < /dev/null|sed -ne '/-BEGIN CERTIFICATE-/,/-END CERTIFICATE-/p' > t.pem  
 keytool -printcert -file t.pem 
+```
+------------------
+View the details of a digital certificate .cer file
+
+```bash
+openssl x509 -in fullchain.cer -noout -text
 ```
