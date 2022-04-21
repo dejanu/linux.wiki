@@ -5,15 +5,17 @@
 
 * SSL(Secure Sockets Layer) - creates encrypted communication between web-browsers and web-servers, to create a secure connection an SSL Certificate is used
 
-* PKI (Public Key Infrastructure) - framework for managing digital certificates and public key encryption, and facilitates the secure transfer over the internet. CA is the third-party source of trust
+* TLS(Transport Layer Security) - evolved from now deprecated SSL, and it's a cryptographic protocol that encrypts data sent over the internet.
 
-* SCEP (Simple Certificate Enrollment Protocol) - protocol designed to make the issuing of digital certs scalable
+* PKI (Public Key Infrastructure) - framework for managing digital certificates and public-key encryption, and facilitates the secure transfer over the internet. CA is the third-party source of trust
+
+* SCEP (Simple Certificate Enrollment Protocol) - a protocol designed to make the issuing of digital certs scalable
 
 * CA (Certificate Authority) - entity responsible for issuing digital certificates
 
 * CSR (Certificate Signing Request)
 
-* OpenSSL - open-source command line tool, used to generate Private Keys, create CSR, install SSL/TLS certificate and indentify certificate information. eg create PKCS12 bundle
+* OpenSSL - open-source command-line tool, used to generate Private Keys, create CSR, install SSL/TLS certificate and identify certificate information. eg create PKCS12 bundle
 
 * CN - Common Name  Fully Qualified Domain Name (FQDN), is the characteristic value within a Distinguished Name. Typically, it is composed of Host Domain Name and looks like, "www.symantec.com" /"symantec.com"
 
@@ -31,31 +33,18 @@ PKCS12 (.pfx or .p12): Binary form used on Windows platforms. Stores the private
 
 ### Certstore types:
 
- 
 
 * JKS (Java Key Store) - Java certstore aka container of certificates (.jks)  
 
- 
-
 * KDB (Key Database File) - IBM MQ certstore (.kdb). Each encoded KDB has an associated STASH file (.sth) which holds encoded passwords that allow programs to access the KDB.
-
  
-
 * PKCS12 (Public-Key Cryptography Standards) - archive file format for storing many cryptography objects as a single file ( eg: .p12 file which contains a bundle of Private Key + Intermediate CA Server certificate + Trust Chain + ROOT CA Certificate)
-
- 
 
 * .pem -  container format that may include just the public certificate (such as with Apache installs, and CA certificate files /etc/ssl/certs) or it may include an entire certificate chain including public key, private key, and root certificates. Confusingly, it may also encode a CSR
 
- 
-
 * Cacerts -  Java KeyStore
 
- 
-
 ### Cert types:
-
- 
 
 * Root
 
