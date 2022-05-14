@@ -54,18 +54,22 @@ ssh-keygen -t rsa -m PEM
 ```bash
 ssh-keygen -p -N "" -m pem -f /home/username/.ssh/id_rsa
 ```
+* Add your SSH key to the ssh-agent:
+```bash
+eval "$(ssh-agent -s)"
+ssh-add -K ~/.ssh/id_rsa
+```
 
 ```bash
 # -----BEGIN OPENSSH PRIVATE KEY----- is not suported by FTP adapter
 # convert ssh key from openssh -----END OPENSSH PRIVATE KEY----- to pem format -----BEGIN RSA PRIVATE KEY-----
-
 ```
 The SSH command execution shell is a `non-interactive shell`, whereas your normal shell is either a login shell or an interactive shell
 
 ***
-* Login using another port besides 22 : `ssh user@192.168.1.1 -p 26`  
-* Login and specifying the location of identity file: ` ssh -i sshkey.private user@localhost`  
-* Copy public key (authorised key) on the the server (sshd machine) : `ssh-copy-id -i sshkey.public user@host`
+* Login using another port besides 22: `ssh user@192.168.1.1 -p 26`  
+* Login and specify the location of the identity file: ` ssh -i sshkey.private user@localhost`  
+* Copy public key (authorized key) on the server (sshd machine): `ssh-copy-id -i sshkey.public user@host`
 
 * SSH can use either "RSA" (Rivest-Shamir-Adleman) or "DSA" ("Digital Signature Algorithm") keys.  
 * `ssh-keygen -C "insert_comment"` - generates RSA key (ask for a file in which will store the **private** key) and the **public key** is stored in a file with the same name, but with **.pub** appended.   
