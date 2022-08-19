@@ -105,9 +105,7 @@ ListenAddress host|IPv4_addr|IPv6_addr #192.168.0.100
 ***
 Configuring `SSH Client`:
 
- 
-
-- The ssh client uses `~/.ssh/config` to configure the ssh on host to create aliases:   
+ - The ssh client uses `~/.ssh/config` to configure the ssh on the host to create aliases:   
 
 ```bash
 # config used to ssh using a jump-server, usage: `$ssh nfea21`
@@ -130,7 +128,7 @@ Host nfea21
 
 In order to use -J flag, be sure tho have the version of  OpenSSH 7.3p1 or later, otherwise you will get "unknown option – J".
 
-* Connect directly on the destination server passing through jumpserver:
+* Connect directly to the destination server passing through jumpserver:
 
 `#ssh -o ProxyCommand="ssh -i ~/.ssh/private_key -W %h:%p jumpserver" destinationserver` . 
 
@@ -141,10 +139,13 @@ In order to use -J flag, be sure tho have the version of  OpenSSH 7.3p1 or later
 ClientAliveInterval 120
 ClientAliveCountMax 720
 ```
-* `sshpass` - utility is designed to run SSH using the keyboard-interactive password authentication mode, but in a **NON-INTERACTIVE** way.
+* `sshpass` - utility is designed to run SSH using the keyboard-interactive password authentication mode but in a **NON-INTERACTIVE** way.
 ```bash
 #from shell
 sshpass -p 'my_pass_here' ssh aaronkilik@10.42.0.1 'df -h' 
+
+# run script from local and execute over ssh
+ssh <user>@<host> python3 < script_on_local_machine.py - arg1 argv2
 
 #from script
 sshpass -p 'my_pass_here' ssh -o StrictHostKeyChecking=no username@host.example.com
@@ -163,7 +164,7 @@ sshpass -p 'my_pass_here' ssh -o StrictHostKeyChecking=no username@host.example.
 **SSH Keys algorithms**
 - DSA (unsupported since OpenSSH 7)  
 - RSA (if the key has 1024-bit length or less it's considered unsafe)  
-- ECDSA (ok: machine generates random number that will be used to create a signature)
+- ECDSA (ok: machine generates a random number that will be used to create a signature)
 - Ed25519 (ok)  
 
 ***
