@@ -168,3 +168,7 @@ View the details of a digital certificate .cer file
 ```bash
 openssl x509 -in fullchain.cer -noout -text
 ```
+------------------
+Most TLS certificates are in fact X.509 certificates. X.509 is a standard for certificate structure that defines which fields are included in the certificate. X.509 certificates can be stored in a variety of different file formats, which is the main cause of my confusion about which file types are used to store certificates...check this https://andykuszyk.github.io/2022-07-06-pki-certificate-management.html
+
+
