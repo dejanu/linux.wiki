@@ -27,7 +27,7 @@ SSH Login:
 
 * Public key based: 
 
-! Only `rw` permissions for private key `chmod 600 private_key`
+! Only `rw` permissions for private key `chmod 600 private_key` or `chmod 400  /home/youruser/keypair.pem` to deny the file access to any other system users
 
 To authenticate using SSH keys, a user must have an SSH key pair (Public and Private key).   
 
