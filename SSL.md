@@ -11,7 +11,7 @@
 
 * SCEP (Simple Certificate Enrollment Protocol) - a protocol designed to make the issuing of digital certs scalable
 
-* CA (Certificate Authority) - entity responsible for issuing digital certificates
+* CA (Certificate Authority) - entity responsible for issuing digital certificates, guarantees the validity and ownership and/or control of the domain name(s) associated with the certificate
 
 * CSR (Certificate Signing Request)
 
@@ -46,9 +46,9 @@ PKCS12 (.pfx or .p12): Binary form used on Windows platforms. Stores the private
 
 ### Cert types:
 
-* Root - a certificate that belongs to the certificate authority
+* Root - a certificate that belongs to the CA
 
-* SelfSigned - not signed by a publicly trusted certificate authority but instead by the developer/company that is responsible for the cert
+* SelfSigned - not signed by a publicly trusted CA but instead by the developer/company that is responsible for the cert
 
 * Intermediate - a certificate that acts as an intermediary between
 
