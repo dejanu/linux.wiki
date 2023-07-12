@@ -48,9 +48,9 @@ PKCS12 (.pfx or .p12): Binary form used on Windows platforms. Stores the private
 
 * Root - a certificate that belongs to the certificate authority
 
-* SelfSigned,
+* SelfSigned - not signed by a publicly trusted certificate authority but instead by the developer/company that is responsible for the cert
 
-* Intermediate - certificate that acts as an intermediary between
+* Intermediate - a certificate that acts as an intermediary between
 
 * EndEntity
 
