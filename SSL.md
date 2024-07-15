@@ -1,7 +1,5 @@
 ### General Info:
 
- https://stackoverflow.com/questions/7885785/using-openssl-to-get-the-certificate-from-a-server
-
 
 * SSL(Secure Sockets Layer) - creates encrypted communication between web-browsers and web-servers, to create a secure connection an SSL Certificate is used
 
@@ -176,3 +174,4 @@ Most TLS certificates are in fact X.509 certificates. X.509 is a standard for ce
 
 * [openssl cheatsheet](https://www.freecodecamp.org/news/openssl-command-cheatsheet-b441be1e8c4a/)
 * [pki cert mgmt](https://andykuszyk.github.io/2022-07-06-pki-certificate-management.html)
+* [using-openssl-to-get-the-certificate-from-a-server](https://stackoverflow.com/questions/7885785/using-openssl-to-get-the-certificate-from-a-server)
