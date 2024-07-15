@@ -124,7 +124,7 @@ openssl s_client -connect <URL or IP>:<port> -prexit
 ```
 ----------------------------------------------
 
-###cacerts: Java KeyStore 👍 
+### cacerts: Java KeyStore 👍 
 
 Since you trust the CA’s in the cacerts file as entities for signing and issuing certificates to other entities, you must manage the cacerts file carefully. The cacerts file should contain only certificates of the CAs you trust
 
