@@ -1,7 +1,77 @@
   
 
+```mermaid
+---
+title: Bash startup files
+---
+graph LR
+    linkStyle default stroke:gray
 
-![Bash startup diagram](https://f-o.org.uk/2018/bash-config-flow-diagram.svg)   
+    bash{"Bash"}
+
+    login{"Login"}
+    nonLogin{"Non-login"}
+    interactive{"Interactive"}
+    nonInteractive{"Non-interactive"}
+
+    bash --> login
+    bash --> nonLogin
+
+    login --> interactive
+    login --> nonInteractive
+    nonLogin --> interactive
+    nonLogin --> nonInteractive
+    
+    linkStyle 2 stroke: red;
+    linkStyle 3 stroke: orange;
+    linkStyle 4 stroke: green;
+    linkStyle 5 stroke: blue;
+
+    systemEtcProfile["/etc/profile"]
+    systemHomeProfile["~/.profile"]
+
+    etcRc["/etc/bash.bashrc"]
+    etcLogout["/etc/bash.bash_logout"]
+
+    homeProfile["~/.bash_profile"]
+    homeLogin["~/.bash_login"]
+    homeRc["~/.bashrc"]
+    homeLogout["~/.bash_logout"]
+    ENV["$BASH_ENV"]
+
+    %% Shared amongst lines
+    subgraph bashFirstOf [First of]
+        direction LR
+        homeProfile
+        homeLogin
+        systemHomeProfile
+    end
+
+
+    %% login, interactive
+    interactive --> systemEtcProfile --> bashFirstOf
+     -->|on logout| homeLogout --> etcLogout
+    linkStyle 6,7,8,9 stroke: red;
+
+    %% login, non-interactive
+    nonInteractive --> systemEtcProfile --> bashFirstOf
+     -->|on logout| homeLogout --> etcLogout
+    linkStyle 10,11,12,13 stroke: orange;
+
+    %% non-login, interactive
+    interactive --> etcRc --> homeRc
+    linkStyle 14,15 stroke: green;
+
+    %% non-login, non-interactive
+    nonInteractive --> ENV
+    linkStyle 16 stroke: blue
+
+
+    %% Cross-sourcing
+    systemEtcProfile -->|commonly sources| etcRc
+    homeProfile -->|commonly sources| homeRc
+```
+
 
 `/etc/environment` - This file is specifically meant for system-wide environment variable settings.
 `/etc/profile`		system-wide settings and actions (login shells only, used for any shell korn, bash, zshell),
