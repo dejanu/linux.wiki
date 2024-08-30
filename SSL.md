@@ -161,10 +161,11 @@ openssl s_client -showcerts stackoverflow.com:443 2>/dev/null < /dev/null|sed -n
 keytool -printcert -file t.pem 
 ```
 ------------------
-View the details of a digital certificate .cer file
+View the details of a digital certificate `.cer` or `crt` file
 
 ```bash
 openssl x509 -in fullchain.cer -noout -text
+openssl storeutl -noout -text ca.crt 
 ```
 ------------------
 Most TLS certificates are in fact X.509 certificates. X.509 is a standard for certificate structure that defines which fields are included in the certificate. X.509 certificates can be stored in a variety of different file formats, which is the main cause of my confusion about which file types are used to store certificates.
