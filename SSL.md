@@ -177,6 +177,22 @@ Most TLS certificates are in fact X.509 certificates. X.509 is a standard for ce
 
 ------------------
 
+### Cosign stuff
+
+*  vanilla key steps:
+
+```bash
+# generate private key and public key
+cosign generate-key-pair
+
+# find the SHA256 hash of the image as it exists in the registry
+docker inspect --format='{{index .RepoDigests 0}}' dejanualex/gohello:1.0
+
+# use private key to create a digital signature of the image's digest
+cosign sign --key cosign.key dejanualex/gohello@sha256:85f623e9f03ec1337c3
+
+# use the public key to verify
+cosign verify --key cosign.pub dejanualex/gohello@sha256:85f623e9f03ec1337c3
 
 
 ### Nice links:
