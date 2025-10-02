@@ -104,7 +104,12 @@ keytool -import -file <SERVER_CA> -alias ServerCA -keystore <FQDN>.jks -storepas
 ```bash
 openssl pkcs12 -export -inkey `hostname`.key -in `hostname`.crt -<CHAIN_CERT>.pem -out `hostname`.p12 -passout pass: <STOREPASS>`
 ```
- 
+
+7) Convert PKCS#8 `(-----BEGIN PRIVATE KEY-----)` to PKCS#1 (RSA) format `(-----BEGIN RSA PRIVATE KEY-----)`
+
+```bash
+openssl rsa -in signing.key -out signing-rsa.key
+```
 
 ---------------------------------------------
 
@@ -169,6 +174,9 @@ openssl storeutl -noout -text ca.crt
 ```
 ------------------
 Most TLS certificates are in fact X.509 certificates. X.509 is a standard for certificate structure that defines which fields are included in the certificate. X.509 certificates can be stored in a variety of different file formats, which is the main cause of my confusion about which file types are used to store certificates.
+
+------------------
+
 
 
 ### Nice links:
