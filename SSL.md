@@ -193,7 +193,52 @@ cosign sign --key cosign.key dejanualex/gohello@sha256:85f623e9f03ec1337c3
 
 # use the public key to verify
 cosign verify --key cosign.pub dejanualex/gohello@sha256:85f623e9f03ec1337c3
+```
 
+* key + cert PKI steps for Self-Signed CA
+
+```bash
+
+# Generate CA private key
+openssl genrsa -out ca.key 4096
+
+# Create CA certificate (valid for 10 years)
+openssl req -new -x509 -days 3650 -key ca.key -out ca.crt \
+  -subj "/C=US/ST=State/L=City/O=MyOrg/OU=IT/CN=MyCA"
+  
+# generate a RSA PRIVATE KEY for signing
+# it contains both the private exponent and enough info to derive the public key
+openssl genrsa -out signing.key 4096
+
+# to check  just extract public key from private key 
+# which should be the same as import-cosign.pub
+openssl rsa -in signing.key -pubout -out signing.pub
+
+# import PEM-encoded RSA or EC private key and write to 
+# import-cosign.key and import-cosign.pub
+# diff -s import-cosign.pub signing.pub
+cosign import-key-pair --key signing.key --yes
+ 
+# Generate certificate signing request based on signing.key
+# .csr + .key
+openssl req -new -key signing.key -out signing.csr \
+-subj "/C=US/ST=State/L=City/O=MyOrg/OU=Engineering/CN=ImageSigner"
+
+# Sign the certificate with your CA (valid for 1 year)
+openssl x509 -req -in signing.csr -CA ca.crt -CAkey ca.key \
+  -CAcreateserial -out signing.crt -days 365
+  
+# Sign Your Image with Cosign Key + Certificate
+cosign sign --key import-cosign.key --cert signing.crt dejanualex/gohello:1.0
+
+## Verification
+
+# Extract public key from the certificate
+openssl x509 -pubkey -noout -in signing.crt > signing.pub
+
+# Verify using the public key
+cosign verify --key signing.pub dejanualex/gohello:1.0
+```
 
 ### Nice links:
 
